@@ -1,17 +1,35 @@
 <aside class="sidebar">
   <a routerLink="/trips" class="brand">
-    <img src="triplan.png" alt="Triplan" class="brand-logo">
+    <span class="brand-mark"><img src="triplan.png" alt="Triplan"></span>
+    <span class="brand-name">Triplan</span>
   </a>
 
   <div class="profile-area">
-    <div class="profile-mini">
-      <div class="avatar avatar-pink">{{ initials() }}</div>
+    <button class="profile-mini" type="button" (click)="abrirPerfil()" title="Editar perfil">
+      <div class="avatar avatar-pink">{{ user()?.avatar || initials() }}</div>
       <div>
         <strong>{{ user()?.name }}</strong>
         <small>{{ user()?.email }}</small>
       </div>
-    </div>
+      <i class="profile-caret">✎</i>
+    </button>
   </div>
+
+  @if (tripNav.visible()) {
+    <div class="sidebar-trip">
+      <a routerLink="/trips" class="back-trips">← Mis viajes</a>
+      <p class="nav-label">MI VIAJE</p>
+      <p class="sidebar-trip-name">{{ tripNav.tripName() }}</p>
+      <nav>
+        @for (s of tripNav.sections; track s.id) {
+          <button class="nav-item" type="button" [class.active]="tripNav.active() === s.id" (click)="tripNav.setActive(s.id)">
+            <i>{{ s.icon }}</i> <span>{{ s.label }}</span>
+            @if (!s.ready) { <span class="soon-tag">pronto</span> }
+          </button>
+        }
+      </nav>
+    </div>
+  }
 
   <div class="sidebar-bottom">
     <div class="tip-card">
@@ -19,6 +37,9 @@
       <strong>Consejo viajero</strong>
       <p>Dejad un pequeño margen para gastos inesperados.</p>
     </div>
+    <button class="theme-btn" type="button" (click)="theme.toggle()">
+      {{ theme.dark() ? '☀️ Tema claro' : '🌙 Tema oscuro' }}
+    </button>
     <button class="logout-btn" type="button" (click)="logout()">↪ Cerrar sesión</button>
   </div>
 </aside>
@@ -26,3 +47,37 @@
 <main class="main">
   <router-outlet />
 </main>
+
+<!-- Modal: editar perfil -->
+<div class="modal" [class.open]="showProfile()">
+  <div class="modal-box">
+    <button class="modal-close" type="button" (click)="cerrarPerfil()" aria-label="Cerrar">×</button>
+    <div class="modal-icon">{{ profileForm.controls.avatar.value || '🙂' }}</div>
+    <h2>Editar perfil</h2>
+
+    <form class="profile-form" [formGroup]="profileForm" (ngSubmit)="guardarPerfil()" novalidate>
+      <label for="pf-nombre">Nombre</label>
+      <input id="pf-nombre" type="text" formControlName="nombre" maxlength="60" placeholder="Tu nombre">
+
+      <label>Avatar</label>
+      <div class="avatar-picker">
+        @for (a of avatares; track a) {
+          <button type="button" class="avatar-opt" [class.active]="profileForm.controls.avatar.value === a" (click)="seleccionarAvatar(a)">{{ a }}</button>
+        }
+      </div>
+
+      <p class="profile-section">Cambiar contraseña (opcional)</p>
+      <label for="pf-pass">Nueva contraseña</label>
+      <input id="pf-pass" type="password" formControlName="password" autocomplete="new-password" placeholder="Déjalo vacío para no cambiarla">
+
+      <label for="pf-pass2">Repite la contraseña</label>
+      <input id="pf-pass2" type="password" formControlName="password2" autocomplete="new-password">
+
+      @if (profileError()) { <p class="login-error" role="alert">{{ profileError() }}</p> }
+
+      <button class="primary-btn" type="submit" [disabled]="savingProfile()">
+        {{ savingProfile() ? 'Guardando…' : 'Guardar cambios' }}
+      </button>
+    </form>
+  </div>
+</div>

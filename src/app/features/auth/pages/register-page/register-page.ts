@@ -1,8 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
-import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, inject, OnDestroy, signal } from '@angular/core';
+import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { AuthService } from '../../../../core/auth/auth.service';
+import { ThemeService } from '../../../../core/theme/theme.service';
 import { AuthApiService } from '../../data-access/auth-api.service';
 
 @Component({
@@ -11,28 +11,50 @@ import { AuthApiService } from '../../data-access/auth-api.service';
   templateUrl: './register-page.html',
   styleUrl: './register-page.scss',
 })
-export class RegisterPage {
+export class RegisterPage implements OnDestroy {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly authApi = inject(AuthApiService);
-  private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly theme = inject(ThemeService);
 
   protected readonly error = signal('');
   protected readonly loading = signal(false);
+  protected readonly showPassword = signal(false);
 
-  protected readonly form = this.fb.group({
-    name: this.fb.control('', [Validators.required]),
-    email: this.fb.control('', [Validators.required, Validators.email]),
-    password: this.fb.control('', [Validators.required, Validators.minLength(4)]),
-    terms: this.fb.control(true, [Validators.requiredTrue]),
-  });
+  constructor() {
+    // La pantalla de registro siempre se muestra en claro.
+    this.theme.forzarClaro();
+  }
+
+  ngOnDestroy(): void {
+    this.theme.restaurarPreferencia();
+  }
+
+  protected readonly form = this.fb.group(
+    {
+      name: this.fb.control('', [Validators.required]),
+      email: this.fb.control('', [Validators.required, Validators.email]),
+      password: this.fb.control('', [Validators.required, Validators.minLength(4)]),
+      passwordConfirm: this.fb.control('', [Validators.required]),
+      terms: this.fb.control(true, [Validators.requiredTrue]),
+    },
+    { validators: passwordsMatchValidator },
+  );
+
+  protected toggleShowPassword(): void {
+    this.showPassword.update((visible) => !visible);
+  }
 
   protected submit(): void {
     this.error.set('');
 
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      this.error.set('Revisa el formulario: nombre, correo válido, contraseña de 4+ caracteres y aceptar los términos.');
+      if (this.form.errors?.['passwordsMismatch']) {
+        this.error.set('Las contraseñas no coinciden.');
+      } else {
+        this.error.set('Revisa el formulario: nombre, correo válido, contraseña de 4+ caracteres repetida y aceptar los términos.');
+      }
       return;
     }
 
@@ -40,10 +62,9 @@ export class RegisterPage {
     this.loading.set(true);
 
     this.authApi.register(name.trim(), email.trim(), password).subscribe({
-      next: (user) => {
-        // Registro correcto: iniciamos sesión y entramos a la app.
-        this.auth.setSession(user);
-        this.router.navigateByUrl('/trips');
+      next: () => {
+        // Registro correcto: le mandamos al login para que inicie sesión.
+        this.router.navigate(['/login'], { queryParams: { registered: '1' } });
       },
       error: (err: HttpErrorResponse) => {
         this.loading.set(false);
@@ -51,6 +72,13 @@ export class RegisterPage {
       },
     });
   }
+}
+
+/** Valida a nivel de formulario que las dos contraseñas coinciden. */
+function passwordsMatchValidator(group: AbstractControl): ValidationErrors | null {
+  const password = group.get('password')?.value;
+  const confirm = group.get('passwordConfirm')?.value;
+  return password === confirm ? null : { passwordsMismatch: true };
 }
 
 /** Traduce el error HTTP del backend a un mensaje amable para el usuario. */

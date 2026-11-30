@@ -31,7 +31,7 @@ export class AuthApiService {
 
 /** Convierte el UsuarioDto del backend en el modelo de sesión del frontend. */
 function toAuthUser(dto: UsuarioDto): AuthUser {
-  return { name: dto.nombre?.trim() || nameFromEmail(dto.email), email: dto.email };
+  return { name: dto.nombre?.trim() || nameFromEmail(dto.email), email: dto.email, avatar: dto.avatar };
 }
 
 function nameFromEmail(email: string): string {

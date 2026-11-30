@@ -48,38 +48,27 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: "DM Sa
 .login-register { text-align: center; color: var(--muted); font-size: 11px; }
 .login-note { position: absolute; bottom: 18px; color: #aaa8bb; font-size: 9px; }
 
-/* ===== PÁGINA DE REGISTRO (Colores Invertidos) ===== */
-.register-page { background: #6250eb; }
-.register-intro { background: #fff; color: #242438; padding: 42px clamp(35px, 8vw, 110px); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
-.register-intro:after { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; right: -180px; bottom: -180px; background: rgba(108,85,245,0.06); }
+/* ===== PÁGINA DE REGISTRO (mismo esquema que el login) ===== */
+.register-intro { background: linear-gradient(145deg, #6250eb, #8e72ff); color: #fff; padding: 42px clamp(35px, 8vw, 110px); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+.register-intro:after { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; right: -180px; bottom: -180px; background: rgba(255,255,255,0.1); }
 .register-brand { position: relative; z-index: 1; }
-
-.register-intro-text .eyebrow { color: #85859a; }
-.register-intro h1 { color: #242438; }
-.register-intro h1 em { color: #6250eb; }
-.register-intro p { color: #65647c; }
-.register-trip-preview { color: #242438; }
-.register-trip-preview > span { background: #eeeaff; color: #6250eb; }
-.register-trip-preview small { color: #85859a; }
-
-.register-panel { display: grid; place-items: center; padding: 35px; background: linear-gradient(145deg, #6250eb, #8e72ff); color: #fff; position: relative; }
-.register-box h2 { color: #fff; }
-.register-box .section-kicker { color: #d8d0ff; }
-.register-subtitle { color: #e8e3ff !important; }
-.register-box form > label { color: #e8e3ff !important; }
-.register-box input[type="text"], .register-box input[type="email"], .register-box input[type="password"] { width: 100%; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.95); color: #242438; border-radius: 10px; padding: 12px; font: 12px "DM Sans"; outline: none; transition: 0.2s; }
-.register-box input:focus { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,0.25); }
-.register-box .login-options { color: #e8e3ff; }
-.register-box .remember { color: #e8e3ff; }
-.register-box .login-options a, .register-box .login-register a { color: #ffe08b; }
-.register-box .login-register { color: #e8e3ff; }
-.register-submit { background: #fff !important; color: #6250eb !important; box-shadow: 0 7px 18px rgba(0,0,0,0.15); }
-.register-submit:hover { background: #f0edff !important; }
-.register-note { color: #d8d0ff; position: absolute; bottom: 18px; font-size: 9px; }
+.register-intro-text { position: relative; z-index: 1; }
+.register-intro-text .eyebrow { color: #e8e3ff; }
+.register-intro h1 { font: 600 clamp(38px, 5vw, 62px)/1.05 Fredoka; margin: 16px 0; color: #fff; }
+.register-intro h1 em { font-style: normal; color: #ffe08b; }
+.register-intro p { max-width: 390px; color: #e8e3ff; font-size: 14px; line-height: 1.7; }
+.register-trip-preview { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; color: #fff; }
+.register-trip-preview > span { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 17px; background: rgba(255,255,255,0.16); font-size: 28px; }
+.register-trip-preview small { color: #e8e3ff; font-size: 11px; }
+.register-panel { display: grid; place-items: center; padding: 35px; background: #fff; }
+.register-note { position: absolute; bottom: 18px; color: #aaa8bb; font-size: 9px; }
 
 /* ===== BARRA LATERAL (SIDEBAR) Y LOGOS DE IMAGEN ===== */
-.sidebar { width: 245px; background: linear-gradient(180deg, #6250eb 0%, #6c55f5 55%, #5540d8 100%); padding: 28px 18px; position: fixed; inset: 0 auto 0 0; display: flex; flex-direction: column; z-index: 5; color: #fff; }
-.brand { display: flex; align-items: center; justify-content: flex-start; margin: 0 10px 32px; color: #fff; cursor: pointer; text-decoration: none; }
+.sidebar { width: 245px; background: linear-gradient(180deg, #6250eb 0%, #6c55f5 55%, #5540d8 100%); padding: 28px 18px; position: fixed; inset: 0 auto 0 0; display: flex; flex-direction: column; z-index: 5; color: #fff; overflow-y: auto; }
+.brand { display: flex; align-items: center; gap: 12px; margin: 0 6px 32px; color: #fff; cursor: pointer; text-decoration: none; }
+.brand-mark { display: grid; place-items: center; width: 46px; height: 46px; background: #fff; border-radius: 14px; box-shadow: 0 8px 20px rgba(40, 25, 120, 0.22); flex: none; }
+.brand-mark img { width: 36px; height: 36px; border-radius: 10px; display: block; }
+.brand-name { font: 700 22px Fredoka, sans-serif; letter-spacing: -0.3px; color: inherit; }
 .brand-logo { height: 38px; width: auto; display: block; object-fit: contain; }
 
 .profile-area { position: relative; margin-bottom: 25px; }
@@ -153,7 +142,8 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: "DM Sa
 .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
 .topbar h1 { font: 600 28px Fredoka; margin: 4px 0; }
 
-.primary-btn, .invite-btn { border: 0; background: var(--purple); color: white; border-radius: 12px; padding: 12px 18px; font: 700 12px "DM Sans"; cursor: pointer; box-shadow: 0 7px 18px rgba(108,85,245,0.18); transition: transform 0.2s var(--ease); }
+.primary-btn, .invite-btn { border: 0; background: linear-gradient(135deg, #6c55f5, #8e72ff); color: white; border-radius: 12px; padding: 12px 18px; font: 700 12px "DM Sans"; cursor: pointer; box-shadow: 0 8px 20px rgba(108,85,245,0.28); transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+.primary-btn:hover, .invite-btn:hover { box-shadow: 0 12px 26px rgba(108,85,245,0.4); }
 .secondary-btn { border: 1px solid #ddd9f3; background: #faf9ff; color: var(--purple); border-radius: 11px; padding: 11px 16px; font-weight: 700; font-size: 11px; cursor: pointer; transition: 0.2s; width: 100%; }
 .secondary-btn:hover { background: #f2efff; border-color: #cfc3ff; }
 .full-btn { width: 100%; border: 1px dashed #ddd9f3; background: #faf9ff; color: var(--purple); border-radius: 11px; padding: 12px; font-weight: 700; font-size: 12px; cursor: pointer; transition: 0.2s; }
@@ -265,15 +255,23 @@ body.no-trip .empty-trip-state { display: flex; }
 /* ===== MEDIA QUERIES & ADAPTACIÓN DE IDIOMA EN PANTALLAS PEQUEÑAS ===== */
 @media (max-width: 950px) {
   .sidebar { width: 76px; padding: 20px 9px; }
-  .sidebar .brand span, 
-  .profile-mini div:not(.avatar), 
-  .nav-item span, 
-  .nav-label, 
-  .tip-card, 
+  .sidebar .brand-name,
+  .profile-mini div:not(.avatar),
+  .nav-item span,
+  .nav-label,
+  .tip-card,
   .profile-caret,
-  .sidebar .lang-code, 
+  .sidebar-trip .back-trips,
+  .sidebar-trip-name,
+  .sidebar .lang-code,
   .sidebar .lang-caret { display: none !important; }
-  
+
+  /* Iconos centrados con la barra colapsada */
+  .sidebar .brand { justify-content: center; margin-left: 0; margin-right: 0; }
+  .sidebar .nav-item { justify-content: center; padding: 11px; gap: 0; }
+  .sidebar .profile-mini { justify-content: center; padding: 11px; }
+  .sidebar .theme-btn, .sidebar .logout-btn { text-align: center; }
+
   .lang-btn { justify-content: center; padding: 9px; }
   .main { margin-left: 76px; width: calc(100% - 76px); padding: 25px; }
   .content-grid { grid-template-columns: 1fr; }
@@ -319,3 +317,82 @@ body.no-trip .empty-trip-state { display: flex; }
 
 #realMap { z-index: 1; }
 .leaflet-popup-content-wrapper { border-radius: 12px; font-family: 'DM Sans', sans-serif; }
+
+/* ===== TEMA OSCURO ===== */
+:root[data-theme="dark"] {
+  --bg: #15121f;
+  --text: #ece9f7;
+  --muted: #a39fbf;
+  --border: #322c48;
+  --shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+:root[data-theme="dark"] body { background: var(--bg); color: var(--text); }
+
+/* Superficies: tarjetas, paneles, modales */
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .stat-card,
+:root[data-theme="dark"] .money-card,
+:root[data-theme="dark"] .trip-card,
+:root[data-theme="dark"] .votacion-card,
+:root[data-theme="dark"] .modal-box,
+:root[data-theme="dark"] .clock-bar,
+:root[data-theme="dark"] .trip-nav {
+  background: #221c33;
+  border-color: var(--border);
+  color: var(--text);
+}
+:root[data-theme="dark"] .empty-trip-state,
+:root[data-theme="dark"] .empty-hint.panel {
+  background: linear-gradient(135deg, #221c33, #1b1629);
+  border-color: var(--border);
+}
+/* La tarjeta de "participo" se mantiene morada para diferenciarla de las propias */
+:root[data-theme="dark"] .trip-card.participant-card {
+  background: linear-gradient(145deg, #6250eb, #8e72ff);
+  border-color: transparent;
+  color: #fff;
+}
+:root[data-theme="dark"] .trip-card.participant-card h3 { color: #fff; }
+:root[data-theme="dark"] .settlement-item { background: #1b1629; border-color: var(--border); }
+
+/* Títulos con color oscuro fijo */
+:root[data-theme="dark"] h1,
+:root[data-theme="dark"] h2,
+:root[data-theme="dark"] h3,
+:root[data-theme="dark"] .topbar h1,
+:root[data-theme="dark"] .section-header h2,
+:root[data-theme="dark"] .panel-heading h3,
+:root[data-theme="dark"] .empty-trip-state h2 { color: var(--text); }
+
+/* Entradas de formulario */
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  background: #1b1629 !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+:root[data-theme="dark"] .city-suggestions { background: #221c33; border-color: var(--border); }
+:root[data-theme="dark"] .city-suggestions button { color: var(--text); }
+:root[data-theme="dark"] .city-suggestions button:hover { background: #322c48; }
+
+/* Botones secundarios / outline */
+:root[data-theme="dark"] .secondary-btn,
+:root[data-theme="dark"] .full-btn {
+  background: #1b1629;
+  border-color: var(--border);
+  color: #c3b6ff;
+}
+
+/* Fondos lavanda claros → tono oscuro */
+:root[data-theme="dark"] .participant-avatar,
+:root[data-theme="dark"] .gasto-ico-act,
+:root[data-theme="dark"] .trip-dest,
+:root[data-theme="dark"] .owner-badge,
+:root[data-theme="dark"] .stat-icon.purple { background: #322c48; color: #cbbcff; }
+
+/* Bordes de filas */
+:root[data-theme="dark"] .gasto-row,
+:root[data-theme="dark"] .participant-row,
+:root[data-theme="dark"] .actividad-row,
+:root[data-theme="dark"] .reparto-row { border-color: var(--border); }

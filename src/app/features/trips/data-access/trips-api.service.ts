@@ -41,9 +41,10 @@ export class TripsApiService {
     return this.http.put(ApiEndpoints.viaje(idViaje), viaje);
   }
 
-  /** DELETE /viaje/{idViaje} */
-  eliminar(idViaje: string): Observable<unknown> {
-    return this.http.delete(ApiEndpoints.viaje(idViaje));
+  /** DELETE /viaje/{idViaje}?creador={email} (acota por creador para no borrar el de otro usuario) */
+  eliminar(idViaje: string, creadorEmail?: string): Observable<unknown> {
+    const options = creadorEmail ? { params: new HttpParams().set('creador', creadorEmail) } : {};
+    return this.http.delete(ApiEndpoints.viaje(idViaje), options);
   }
 
   /** GET /viaje/{idViaje}/{idUsuario}/participantes */
