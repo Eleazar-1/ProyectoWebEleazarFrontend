@@ -263,8 +263,11 @@ body.no-trip .empty-trip-state { display: flex; }
   .profile-caret,
   .sidebar-trip .back-trips,
   .sidebar-trip-name,
+  .lang-label,
   .sidebar .lang-code,
   .sidebar .lang-caret { display: none !important; }
+
+  .lang-flags { justify-content: center; }
 
   /* Iconos centrados con la barra colapsada */
   .sidebar .brand { justify-content: center; margin-left: 0; margin-right: 0; }

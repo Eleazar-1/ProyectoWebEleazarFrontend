@@ -17,14 +17,13 @@
 
   @if (tripNav.visible()) {
     <div class="sidebar-trip">
-      <a routerLink="/trips" class="back-trips">← Mis viajes</a>
-      <p class="nav-label">MI VIAJE</p>
+      <a routerLink="/trips" class="back-trips">{{ 'sidebar.backTrips' | t }}</a>
+      <p class="nav-label">{{ 'sidebar.myTrip' | t }}</p>
       <p class="sidebar-trip-name">{{ tripNav.tripName() }}</p>
       <nav>
         @for (s of tripNav.sections; track s.id) {
           <button class="nav-item" type="button" [class.active]="tripNav.active() === s.id" (click)="tripNav.setActive(s.id)">
-            <i>{{ s.icon }}</i> <span>{{ s.label }}</span>
-            @if (!s.ready) { <span class="soon-tag">pronto</span> }
+            <i>{{ s.icon }}</i> <span>{{ 'nav.' + s.id | t }}</span>
           </button>
         }
       </nav>
@@ -34,13 +33,23 @@
   <div class="sidebar-bottom">
     <div class="tip-card">
       <span>💡</span>
-      <strong>Consejo viajero</strong>
-      <p>Dejad un pequeño margen para gastos inesperados.</p>
+      <strong>{{ 'sidebar.tipTitle' | t }}</strong>
+      <p>{{ consejo() }}</p>
     </div>
+
+    <div class="lang-row">
+      <span class="lang-label">{{ 'sidebar.language' | t }}</span>
+      <div class="lang-flags">
+        @for (l of idiomas; track l.code) {
+          <button class="lang-flag-btn" type="button" [class.active]="i18n.idioma() === l.code" (click)="i18n.setIdioma(l.code)" [title]="l.nombre">{{ l.flag }}</button>
+        }
+      </div>
+    </div>
+
     <button class="theme-btn" type="button" (click)="theme.toggle()">
-      {{ theme.dark() ? '☀️ Tema claro' : '🌙 Tema oscuro' }}
+      {{ theme.dark() ? ('sidebar.themeLight' | t) : ('sidebar.themeDark' | t) }}
     </button>
-    <button class="logout-btn" type="button" (click)="logout()">↪ Cerrar sesión</button>
+    <button class="logout-btn" type="button" (click)="logout()">↪ {{ 'sidebar.logout' | t }}</button>
   </div>
 </aside>
 

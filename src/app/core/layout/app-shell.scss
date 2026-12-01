@@ -21,6 +21,40 @@
   text-align: left;
 }
 
+.lang-row {
+  margin-top: 14px;
+}
+.lang-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #d8d0ff;
+  margin: 0 4px 6px;
+}
+.lang-flags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.lang-flag-btn {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9px;
+  padding: 6px 8px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.lang-flag-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.lang-flag-btn.active {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.28);
+}
+
 .theme-btn {
   width: 100%;
   margin-top: 12px;

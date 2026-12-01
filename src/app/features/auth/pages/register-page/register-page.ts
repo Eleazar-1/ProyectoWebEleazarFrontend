@@ -3,11 +3,12 @@ import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, Validatio
 import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ThemeService } from '../../../../core/theme/theme.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { AuthApiService } from '../../data-access/auth-api.service';
 
 @Component({
   selector: 'app-register-page',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe],
   templateUrl: './register-page.html',
   styleUrl: './register-page.scss',
 })

@@ -1,25 +1,32 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnDestroy, PLATFORM_ID, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../auth/auth.service';
 import { TripNavService } from '../trip-nav/trip-nav.service';
 import { ThemeService } from '../theme/theme.service';
+import { I18nService, IDIOMAS } from '../i18n/i18n.service';
+import { TranslatePipe } from '../i18n/translate.pipe';
 import { UsuarioApiService } from '../../features/auth/data-access/usuario-api.service';
 
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, ReactiveFormsModule],
+  imports: [RouterOutlet, RouterLink, ReactiveFormsModule, TranslatePipe],
   templateUrl: './app-shell.html',
   styleUrl: './app-shell.scss',
 })
-export class AppShell {
+export class AppShell implements OnDestroy {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly usuarioApi = inject(UsuarioApiService);
   private readonly fb = inject(NonNullableFormBuilder);
+  private readonly platformId = inject(PLATFORM_ID);
   protected readonly tripNav = inject(TripNavService);
   protected readonly theme = inject(ThemeService);
+  protected readonly i18n = inject(I18nService);
+
+  protected readonly idiomas = IDIOMAS;
 
   protected readonly user = this.auth.user;
   protected readonly initials = computed(() =>
@@ -30,6 +37,14 @@ export class AppShell {
       .map((part) => part[0].toUpperCase())
       .join(''),
   );
+
+  // Consejo viajero rotatorio (en el idioma actual).
+  private readonly consejoIndex = signal(0);
+  protected readonly consejo = computed(() => {
+    const lista = this.i18n.consejos();
+    return lista[this.consejoIndex() % lista.length];
+  });
+  private consejoId: ReturnType<typeof setInterval> | null = null;
 
   // Avatares por defecto (emojis).
   protected readonly avatares = ['🧳', '✈️', '🏖️', '🗺️', '🎒', '🏔️', '🚗', '🌍', '⛺', '🚢', '🏝️', '🗽'];
@@ -43,6 +58,19 @@ export class AppShell {
     password: this.fb.control(''),
     password2: this.fb.control(''),
   });
+
+  constructor() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.consejoIndex.set(Math.floor(Math.random() * 1000));
+      this.consejoId = setInterval(() => this.consejoIndex.update((i) => i + 1), 12000);
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (this.consejoId !== null) {
+      clearInterval(this.consejoId);
+    }
+  }
 
   protected abrirPerfil(): void {
     this.profileError.set('');
@@ -96,7 +124,6 @@ export class AppShell {
       next: () => {
         this.savingProfile.set(false);
         this.showProfile.set(false);
-        // Reflejamos los cambios en la sesión.
         this.auth.setSession({ name: nombre.trim(), email, avatar });
       },
       error: (err: HttpErrorResponse) => {
