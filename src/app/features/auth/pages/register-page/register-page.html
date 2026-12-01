@@ -1,0 +1,91 @@
+<main class="login-layout register-layout">
+  <section class="register-intro">
+    <div class="brand register-brand">
+      <span class="brand-mark"><img src="triplan.png" alt="Triplan"></span>
+      <span class="brand-name">Triplan</span>
+    </div>
+
+    <div class="register-intro-text">
+      <span class="eyebrow">{{ 'reg.eyebrow' | t }}</span>
+      <h1>{{ 'reg.hero1' | t }}<br><em>{{ 'reg.hero2' | t }}</em></h1>
+      <p>{{ 'reg.heroText' | t }}</p>
+    </div>
+
+    <div class="register-trip-preview">
+      <span>🎒</span>
+      <div>
+        <strong>{{ 'reg.previewTitle' | t }}</strong>
+        <small>{{ 'reg.previewSub' | t }}</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="register-panel">
+    <div class="login-box register-box">
+      <span class="section-kicker">{{ 'reg.kicker' | t }}</span>
+      <h2>{{ 'reg.title' | t }}</h2>
+      <p class="login-subtitle register-subtitle">{{ 'reg.subtitle' | t }}</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label for="name">{{ 'reg.name' | t }}</label>
+        <input id="name" type="text" formControlName="name" [placeholder]="'reg.namePh' | t" autocomplete="name">
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <small class="field-error">El nombre es obligatorio.</small>
+        }
+
+        <label for="email">{{ 'login.email' | t }}</label>
+        <input id="email" type="email" formControlName="email" placeholder="tu@email.com" autocomplete="email">
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <small class="field-error">Introduce un correo electrónico válido.</small>
+        }
+
+        <label for="password">{{ 'login.password' | t }}</label>
+        <div class="password-field">
+          <input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" [placeholder]="'reg.passwordPh' | t" autocomplete="new-password">
+          <button type="button" class="password-toggle" (click)="toggleShowPassword()"
+                  [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+            {{ showPassword() ? '🙈' : '👁️' }}
+          </button>
+        </div>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <small class="field-error">La contraseña debe tener al menos 4 caracteres.</small>
+        }
+
+        <label for="passwordConfirm">{{ 'reg.repeat' | t }}</label>
+        <div class="password-field">
+          <input id="passwordConfirm" [type]="showPassword() ? 'text' : 'password'" formControlName="passwordConfirm" [placeholder]="'reg.repeatPh' | t" autocomplete="new-password">
+          <button type="button" class="password-toggle" (click)="toggleShowPassword()"
+                  [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+            {{ showPassword() ? '🙈' : '👁️' }}
+          </button>
+        </div>
+        @if (form.controls.passwordConfirm.touched && form.errors?.['passwordsMismatch']) {
+          <small class="field-error">Las contraseñas no coinciden.</small>
+        }
+
+        <div class="login-options">
+          <label class="remember">
+            <input type="checkbox" formControlName="terms">
+            <span>{{ 'reg.terms' | t }}</span>
+          </label>
+        </div>
+        @if (form.controls.terms.touched && form.controls.terms.invalid) {
+          <small class="field-error">Debes aceptar los términos y condiciones.</small>
+        }
+
+        <button class="primary-btn login-submit register-submit" type="submit" [disabled]="loading()">
+          {{ loading() ? ('reg.submitting' | t) : ('reg.submit' | t) }} <span>→</span>
+        </button>
+        <p class="login-error" role="alert">{{ error() }}</p>
+      </form>
+
+      <div class="login-divider"><span>{{ 'login.or' | t }}</span></div>
+
+      <p class="login-register">
+        {{ 'reg.haveAccount' | t }} <a routerLink="/login">{{ 'reg.login' | t }}</a>
+      </p>
+    </div>
+
+    <small class="register-note">{{ 'reg.footer' | t }}</small>
+  </section>
+</main>

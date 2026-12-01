@@ -1,0 +1,35 @@
+.field-error {
+  display: block;
+  margin: -6px 0 8px;
+  color: #d93025;
+  font-size: 0.8rem;
+}
+
+.login-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Campo de contraseña con botón de ver/ocultar */
+.password-field {
+  position: relative;
+}
+.password-field input {
+  padding-right: 42px !important;
+}
+.password-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 4px;
+}
+/* Evita que el hover global (translateY(-1px)) descoloque el botón centrado */
+.password-toggle:hover {
+  transform: translateY(-50%);
+}

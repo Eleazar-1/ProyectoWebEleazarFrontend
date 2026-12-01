@@ -1,0 +1,92 @@
+<aside class="sidebar">
+  <a routerLink="/trips" class="brand">
+    <span class="brand-mark"><img src="triplan.png" alt="Triplan"></span>
+    <span class="brand-name">Triplan</span>
+  </a>
+
+  <div class="profile-area">
+    <button class="profile-mini" type="button" (click)="abrirPerfil()" title="Editar perfil">
+      <div class="avatar avatar-pink">{{ user()?.avatar || initials() }}</div>
+      <div>
+        <strong>{{ user()?.name }}</strong>
+        <small>{{ user()?.email }}</small>
+      </div>
+      <i class="profile-caret">✎</i>
+    </button>
+  </div>
+
+  @if (tripNav.visible()) {
+    <div class="sidebar-trip">
+      <a routerLink="/trips" class="back-trips">{{ 'sidebar.backTrips' | t }}</a>
+      <p class="nav-label">{{ 'sidebar.myTrip' | t }}</p>
+      <p class="sidebar-trip-name">{{ tripNav.tripName() }}</p>
+      <nav>
+        @for (s of tripNav.sections; track s.id) {
+          <button class="nav-item" type="button" [class.active]="tripNav.active() === s.id" (click)="tripNav.setActive(s.id)">
+            <i>{{ s.icon }}</i> <span>{{ 'nav.' + s.id | t }}</span>
+          </button>
+        }
+      </nav>
+    </div>
+  }
+
+  <div class="sidebar-bottom">
+    <div class="tip-card">
+      <span>💡</span>
+      <strong>{{ 'sidebar.tipTitle' | t }}</strong>
+      <p>{{ consejo() }}</p>
+    </div>
+
+    <div class="lang-row">
+      <span class="lang-label">{{ 'sidebar.language' | t }}</span>
+      <div class="lang-flags">
+        @for (l of idiomas; track l.code) {
+          <button class="lang-flag-btn" type="button" [class.active]="i18n.idioma() === l.code" (click)="i18n.setIdioma(l.code)" [title]="l.nombre">{{ l.flag }}</button>
+        }
+      </div>
+    </div>
+
+    <button class="theme-btn" type="button" (click)="theme.toggle()">
+      {{ theme.dark() ? ('sidebar.themeLight' | t) : ('sidebar.themeDark' | t) }}
+    </button>
+    <button class="logout-btn" type="button" (click)="logout()">↪ {{ 'sidebar.logout' | t }}</button>
+  </div>
+</aside>
+
+<main class="main">
+  <router-outlet />
+</main>
+
+<!-- Modal: editar perfil -->
+<div class="modal" [class.open]="showProfile()">
+  <div class="modal-box">
+    <button class="modal-close" type="button" (click)="cerrarPerfil()" aria-label="Cerrar">×</button>
+    <div class="modal-icon">{{ profileForm.controls.avatar.value || '🙂' }}</div>
+    <h2>Editar perfil</h2>
+
+    <form class="profile-form" [formGroup]="profileForm" (ngSubmit)="guardarPerfil()" novalidate>
+      <label for="pf-nombre">Nombre</label>
+      <input id="pf-nombre" type="text" formControlName="nombre" maxlength="60" placeholder="Tu nombre">
+
+      <label>Avatar</label>
+      <div class="avatar-picker">
+        @for (a of avatares; track a) {
+          <button type="button" class="avatar-opt" [class.active]="profileForm.controls.avatar.value === a" (click)="seleccionarAvatar(a)">{{ a }}</button>
+        }
+      </div>
+
+      <p class="profile-section">Cambiar contraseña (opcional)</p>
+      <label for="pf-pass">Nueva contraseña</label>
+      <input id="pf-pass" type="password" formControlName="password" autocomplete="new-password" placeholder="Déjalo vacío para no cambiarla">
+
+      <label for="pf-pass2">Repite la contraseña</label>
+      <input id="pf-pass2" type="password" formControlName="password2" autocomplete="new-password">
+
+      @if (profileError()) { <p class="login-error" role="alert">{{ profileError() }}</p> }
+
+      <button class="primary-btn" type="submit" [disabled]="savingProfile()">
+        {{ savingProfile() ? 'Guardando…' : 'Guardar cambios' }}
+      </button>
+    </form>
+  </div>
+</div>
