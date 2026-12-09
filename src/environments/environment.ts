@@ -7,5 +7,5 @@
 //     'https://api.tudominio.com/triplan' (asegúrate de habilitar CORS en el backend).
 export const environment = {
   production: true,
-  apiUrl: '/triplan',
+  apiUrl: 'https://proyectowebeleazarbackend.onrender.com/triplan',
 };
