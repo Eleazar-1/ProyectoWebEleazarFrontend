@@ -27,92 +27,63 @@
       <p class="login-subtitle register-subtitle">{{ 'reg.subtitle' | t }}</p>
 
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-        @if (paso() === 'datos') {
-          <!-- Paso 1: datos de la cuenta -->
-          <label for="name">{{ 'reg.name' | t }}</label>
-          <input id="name" type="text" formControlName="name" [placeholder]="'reg.namePh' | t" autocomplete="name">
-          @if (form.controls.name.touched && form.controls.name.invalid) {
-            <small class="field-error">{{ 'reg.errName' | t }}</small>
-          }
-
-          <label for="email">{{ 'login.email' | t }}</label>
-          <input id="email" type="email" formControlName="email" placeholder="tu@email.com" autocomplete="email">
-          @if (form.controls.email.touched && form.controls.email.invalid) {
-            <small class="field-error">{{ 'reg.errEmail' | t }}</small>
-          }
-
-          <label for="password">{{ 'login.password' | t }}</label>
-          <div class="password-field">
-            <input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" [placeholder]="'reg.passwordPh' | t" autocomplete="new-password">
-            <button type="button" class="password-toggle" (click)="toggleShowPassword()"
-                    [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'">
-              {{ showPassword() ? '🙈' : '👁️' }}
-            </button>
-          </div>
-          @if (form.controls.password.touched && form.controls.password.invalid) {
-            <small class="field-error">{{ 'reg.errPass' | t }}</small>
-          }
-
-          <label for="passwordConfirm">{{ 'reg.repeat' | t }}</label>
-          <div class="password-field">
-            <input id="passwordConfirm" [type]="showPassword() ? 'text' : 'password'" formControlName="passwordConfirm" [placeholder]="'reg.repeatPh' | t" autocomplete="new-password">
-            <button type="button" class="password-toggle" (click)="toggleShowPassword()"
-                    [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'">
-              {{ showPassword() ? '🙈' : '👁️' }}
-            </button>
-          </div>
-          @if (form.controls.passwordConfirm.touched && form.errors?.['passwordsMismatch']) {
-            <small class="field-error">{{ 'reg.errMismatch' | t }}</small>
-          }
-
-          <div class="login-options">
-            <label class="remember">
-              <input type="checkbox" formControlName="terms">
-              <span>{{ 'reg.terms' | t }}</span>
-            </label>
-          </div>
-          @if (form.controls.terms.touched && form.controls.terms.invalid) {
-            <small class="field-error">{{ 'reg.errTerms' | t }}</small>
-          }
-
-          <button class="primary-btn login-submit register-submit" type="button" (click)="enviarCodigo()" [disabled]="enviandoCodigo()">
-            {{ enviandoCodigo() ? ('reg.sending' | t) : ('reg.sendCode' | t) }} <span>→</span>
-          </button>
-          <p class="login-error" role="alert">{{ error() }}</p>
-        } @else {
-          <!-- Paso 2: verificación del correo -->
-          <p class="code-sent">
-            {{ 'reg.codeSentTo' | t }} <strong>{{ emailDestino() }}</strong>.
-            {{ 'reg.codeExpires' | t }}
-          </p>
-
-          <label for="codigo">{{ 'reg.code' | t }}</label>
-          <input id="codigo" class="code-input" type="text" inputmode="numeric" maxlength="6" formControlName="codigo"
-                 [placeholder]="'reg.codePh' | t" autocomplete="one-time-code" autofocus>
-          @if (codigoError()) {
-            <small class="field-error">{{ codigoError() }}</small>
-          }
-
-          <button class="primary-btn login-submit register-submit" type="submit" [disabled]="loading()">
-            {{ loading() ? ('reg.submitting' | t) : ('reg.submit' | t) }} <span>→</span>
-          </button>
-
-          <div class="code-actions">
-            <button type="button" class="link-btn" (click)="reenviarCodigo()" [disabled]="enviandoCodigo()">
-              {{ enviandoCodigo() ? ('reg.sending' | t) : ('reg.resend' | t) }}
-            </button>
-            <button type="button" class="link-btn" (click)="volver()">{{ 'reg.back' | t }}</button>
-          </div>
+        <label for="name">{{ 'reg.name' | t }}</label>
+        <input id="name" type="text" formControlName="name" [placeholder]="'reg.namePh' | t" autocomplete="name">
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <small class="field-error">{{ 'reg.errName' | t }}</small>
         }
+
+        <label for="email">{{ 'login.email' | t }}</label>
+        <input id="email" type="email" formControlName="email" placeholder="tu@email.com" autocomplete="email">
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <small class="field-error">{{ 'reg.errEmail' | t }}</small>
+        }
+
+        <label for="password">{{ 'login.password' | t }}</label>
+        <div class="password-field">
+          <input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" [placeholder]="'reg.passwordPh' | t" autocomplete="new-password">
+          <button type="button" class="password-toggle" (click)="toggleShowPassword()"
+                  [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+            {{ showPassword() ? '🙈' : '👁️' }}
+          </button>
+        </div>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <small class="field-error">{{ 'reg.errPass' | t }}</small>
+        }
+
+        <label for="passwordConfirm">{{ 'reg.repeat' | t }}</label>
+        <div class="password-field">
+          <input id="passwordConfirm" [type]="showPassword() ? 'text' : 'password'" formControlName="passwordConfirm" [placeholder]="'reg.repeatPh' | t" autocomplete="new-password">
+          <button type="button" class="password-toggle" (click)="toggleShowPassword()"
+                  [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+            {{ showPassword() ? '🙈' : '👁️' }}
+          </button>
+        </div>
+        @if (form.controls.passwordConfirm.touched && form.errors?.['passwordsMismatch']) {
+          <small class="field-error">{{ 'reg.errMismatch' | t }}</small>
+        }
+
+        <div class="login-options">
+          <label class="remember">
+            <input type="checkbox" formControlName="terms">
+            <span>{{ 'reg.terms' | t }}</span>
+          </label>
+        </div>
+        @if (form.controls.terms.touched && form.controls.terms.invalid) {
+          <small class="field-error">{{ 'reg.errTerms' | t }}</small>
+        }
+
+        <button class="primary-btn login-submit register-submit" type="submit" [disabled]="loading()">
+          {{ loading() ? ('reg.submitting' | t) : ('reg.submit' | t) }} <span>→</span>
+        </button>
+        <p class="login-error" role="alert">{{ error() }}</p>
       </form>
 
-      @if (paso() === 'datos') {
-        <div class="login-divider"><span>{{ 'login.or' | t }}</span></div>
+      <div class="login-divider"><span>{{ 'login.or' | t }}</span></div>
 
-        <p class="login-register">
-          {{ 'reg.haveAccount' | t }} <a routerLink="/login">{{ 'reg.login' | t }}</a>
-        </p>
-      }
+      <p class="login-register">
+        {{ 'reg.haveAccount' | t }} <a routerLink="/login">{{ 'reg.login' | t }}</a>
+      </p>
     </div>
 
     <small class="register-note">{{ 'reg.footer' | t }}</small>

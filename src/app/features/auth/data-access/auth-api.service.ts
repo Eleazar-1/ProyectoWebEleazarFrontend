@@ -33,12 +33,9 @@ export class AuthApiService {
     return this.usuarioApi.solicitarCodigo(email);
   }
 
-  /**
-   * Registro: POST /usuario (con el código de verificación) y devuelve
-   * los datos básicos para la sesión.
-   */
-  register(name: string, email: string, password: string, codigo: string): Observable<AuthUser> {
-    const nuevo: UsuarioDto = { nombre: name, email, password, codigo };
+  /** Registro: POST /usuario y devuelve los datos básicos para la sesión. */
+  register(name: string, email: string, password: string): Observable<AuthUser> {
+    const nuevo: UsuarioDto = { nombre: name, email, password };
     return this.usuarioApi.crear(nuevo).pipe(map(() => ({ name, email })));
   }
 }
