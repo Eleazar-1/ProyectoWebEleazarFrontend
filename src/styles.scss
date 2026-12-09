@@ -48,20 +48,32 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: "DM Sa
 .login-register { text-align: center; color: var(--muted); font-size: 11px; }
 .login-note { position: absolute; bottom: 18px; color: #aaa8bb; font-size: 9px; }
 
-/* ===== PÁGINA DE REGISTRO (mismo esquema que el login) ===== */
-.register-intro { background: linear-gradient(145deg, #6250eb, #8e72ff); color: #fff; padding: 42px clamp(35px, 8vw, 110px); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
-.register-intro:after { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; right: -180px; bottom: -180px; background: rgba(255,255,255,0.1); }
+/* ===== PÁGINA DE REGISTRO (colores invertidos respecto al login) ===== */
+.register-intro { background: #fff; color: #242438; padding: 42px clamp(35px, 8vw, 110px); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+.register-intro:after { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; right: -180px; bottom: -180px; background: rgba(108,85,245,0.06); }
 .register-brand { position: relative; z-index: 1; }
+.register-brand .brand-name { color: #242438; }
 .register-intro-text { position: relative; z-index: 1; }
-.register-intro-text .eyebrow { color: #e8e3ff; }
-.register-intro h1 { font: 600 clamp(38px, 5vw, 62px)/1.05 Fredoka; margin: 16px 0; color: #fff; }
-.register-intro h1 em { font-style: normal; color: #ffe08b; }
-.register-intro p { max-width: 390px; color: #e8e3ff; font-size: 14px; line-height: 1.7; }
-.register-trip-preview { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; color: #fff; }
-.register-trip-preview > span { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 17px; background: rgba(255,255,255,0.16); font-size: 28px; }
-.register-trip-preview small { color: #e8e3ff; font-size: 11px; }
-.register-panel { display: grid; place-items: center; padding: 35px; background: #fff; }
-.register-note { position: absolute; bottom: 18px; color: #aaa8bb; font-size: 9px; }
+.register-intro-text .eyebrow { color: #85859a; }
+.register-intro h1 { font: 600 clamp(38px, 5vw, 62px)/1.05 Fredoka; margin: 16px 0; color: #242438; }
+.register-intro h1 em { font-style: normal; color: #6250eb; }
+.register-intro p { max-width: 390px; color: #65647c; font-size: 14px; line-height: 1.7; }
+.register-trip-preview { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; color: #242438; }
+.register-trip-preview > span { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 17px; background: #eeeaff; color: #6250eb; font-size: 28px; }
+.register-trip-preview strong, .register-trip-preview small { display: block; }
+.register-trip-preview small { color: #85859a; font-size: 11px; margin-top: 3px; }
+.register-panel { display: grid; place-items: center; padding: 35px; background: linear-gradient(145deg, #6250eb, #8e72ff); color: #fff; position: relative; }
+.register-box h2 { color: #fff; }
+.register-box .section-kicker { color: #d8d0ff; }
+.register-subtitle { color: #f3f0ff !important; font-size: 14px !important; }
+.register-box form > label { color: #e8e3ff !important; }
+.register-box input[type="text"], .register-box input[type="email"], .register-box input[type="password"] { background: rgba(255,255,255,0.95); color: #242438; border-color: rgba(255,255,255,0.3); }
+.register-box input:focus { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,0.25); }
+.register-box .login-options, .register-box .remember, .register-box .login-register { color: #e8e3ff; }
+.register-box .login-options a, .register-box .login-register a { color: #ffe08b; }
+.register-submit { background: #fff !important; color: #6250eb !important; box-shadow: 0 7px 18px rgba(0,0,0,0.15); }
+.register-submit:hover { background: #f0edff !important; box-shadow: 0 10px 22px rgba(0,0,0,0.2); }
+.register-note { position: absolute; bottom: 18px; color: #d8d0ff; font-size: 9px; }
 
 /* ===== BARRA LATERAL (SIDEBAR) Y LOGOS DE IMAGEN ===== */
 .sidebar { width: 245px; background: linear-gradient(180deg, #6250eb 0%, #6c55f5 55%, #5540d8 100%); padding: 28px 18px; position: fixed; inset: 0 auto 0 0; display: flex; flex-direction: column; z-index: 5; color: #fff; overflow-y: auto; }
@@ -261,13 +273,22 @@ body.no-trip .empty-trip-state { display: flex; }
   .nav-label,
   .tip-card,
   .profile-caret,
-  .sidebar-trip .back-trips,
+  .sidebar-trip .back-text,
   .sidebar-trip-name,
   .lang-label,
   .sidebar .lang-code,
+  .sidebar .lang-current-name,
   .sidebar .lang-caret { display: none !important; }
 
-  .lang-flags { justify-content: center; }
+  /* El botón "volver a mis viajes" se queda como una flecha centrada */
+  .sidebar-trip .back-trips { justify-content: center; padding: 9px; font-size: 20px; }
+  .sidebar-trip .back-arrow { margin: 0; }
+
+  /* Selector de idioma colapsado: solo banderas, todo dentro de la barra */
+  .sidebar .lang-current { justify-content: center; padding: 9px; gap: 0; }
+  .sidebar .lang-menu { left: 0; right: 0; min-width: 0; padding: 5px; }
+  .sidebar .lang-option { justify-content: center; padding: 7px; gap: 0; }
+  .sidebar .lang-option span { display: none !important; }
 
   /* Iconos centrados con la barra colapsada */
   .sidebar .brand { justify-content: center; margin-left: 0; margin-right: 0; }

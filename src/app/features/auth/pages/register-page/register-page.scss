@@ -1,8 +1,45 @@
 .field-error {
   display: block;
   margin: -6px 0 8px;
-  color: #d93025;
+  color: #ffd7d7;
   font-size: 0.8rem;
+}
+
+/* Paso 2: verificación del correo */
+.code-sent {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  opacity: 0.92;
+}
+.code-input {
+  text-align: center;
+  letter-spacing: 0.5em;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.code-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+.link-btn {
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 4px 0;
+  opacity: 0.9;
+}
+.link-btn:hover:not(:disabled) {
+  opacity: 1;
+}
+.link-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .login-submit:disabled {

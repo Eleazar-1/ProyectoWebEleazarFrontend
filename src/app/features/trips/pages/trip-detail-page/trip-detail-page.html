@@ -1,5 +1,5 @@
 @if (loading()) {
-  <p class="empty-hint panel">Cargando el viaje…</p>
+  <p class="empty-hint panel">{{ 'td.loadingTrip' | t }}</p>
 } @else if (error()) {
   <p class="empty-hint panel">{{ error() }}</p>
 } @else if (trip(); as viaje) {
@@ -10,15 +10,15 @@
           <!-- Cabecera -->
           <div class="hero-card trip-hero">
             <div class="hero-content">
-              <span class="pill">✈️ {{ dias() }} {{ dias() === 1 ? 'DÍA' : 'DÍAS' }} DE AVENTURA</span>
+              <span class="pill">✈️ {{ dias() }} {{ (dias() === 1 ? 'td.day' : 'td.days') | t }} {{ 'td.ofAdventure' | t }}</span>
               <h2>{{ viaje.nombre }}</h2>
               <p>📍 {{ viaje.destino }} · {{ viaje.fechaInicio | date: 'dd/MM/yyyy' }} — {{ viaje.fechaFin | date: 'dd/MM/yyyy' }}</p>
               <p class="hero-next">
-                <span class="next-label">⏭️ Próximo plan</span>
+                <span class="next-label">⏭️ {{ 'td.nextPlan' | t }}</span>
                 @if (proximaActividad(); as prox) {
                   {{ prox.titulo }} · {{ proximaCuando() }}@if (prox.ubicacion) { · 📍 {{ prox.ubicacion }} }
                 } @else {
-                  Sin actividades próximas
+                  {{ 'td.noUpcoming' | t }}
                 }
               </p>
             </div>
@@ -31,9 +31,9 @@
           <!-- Acciones (editar: organizador/editor; eliminar: solo organizador) -->
           @if (puedeEditar()) {
             <div class="trip-actions">
-              <button class="secondary-btn" type="button" (click)="abrirEdit()">✏️ Editar viaje</button>
+              <button class="secondary-btn" type="button" (click)="abrirEdit()">✏️ {{ 'td.editTrip' | t }}</button>
               @if (esOrganizador) {
-                <button class="danger-btn" type="button" (click)="pedirConfirmacion()">🗑️ Eliminar viaje</button>
+                <button class="danger-btn" type="button" (click)="pedirConfirmacion()">🗑️ {{ 'td.deleteTrip' | t }}</button>
               }
             </div>
           }
@@ -43,25 +43,25 @@
             <div class="stat-card">
               <div class="stat-icon purple">📅</div>
               <div>
-                <span>Duración</span>
-                <strong class="stat-value">{{ dias() }} días</strong>
+                <span>{{ 'td.duration' | t }}</span>
+                <strong class="stat-value">{{ dias() }} {{ 'td.daysLower' | t }}</strong>
                 <small>{{ viaje.fechaInicio | date: 'dd/MM' }} — {{ viaje.fechaFin | date: 'dd/MM' }}</small>
               </div>
             </div>
             <div class="stat-card">
               <div class="stat-icon green">💰</div>
               <div>
-                <span>Presupuesto</span>
+                <span>{{ 'td.budget' | t }}</span>
                 <strong class="stat-value">{{ viaje.presupuesto }} €</strong>
-                <small>{{ gastoPorPersona() | number: '1.0-2' }} € por persona</small>
+                <small>{{ gastoPorPersona() | number: '1.0-2' }} € {{ 'td.perPersonSuffix' | t }}</small>
               </div>
             </div>
             <div class="stat-card">
               <div class="stat-icon orange">👥</div>
               <div>
-                <span>Viajeros</span>
+                <span>{{ 'td.travelers' | t }}</span>
                 <strong class="stat-value">{{ totalPersonas() }}</strong>
-                <small>organizador + {{ participants().length }} participante(s)</small>
+                <small>{{ 'td.organizerPlus' | t }} {{ participants().length }} {{ 'td.participantsShort' | t }}</small>
               </div>
             </div>
           </div>
@@ -71,12 +71,12 @@
             <div class="panel pending-votes">
               <div class="panel-heading">
                 <div>
-                  <span class="section-kicker">DECISIONES PENDIENTES</span>
-                  <h3>🗳️ {{ votaciones().length }} votación(es) pendiente(s)</h3>
+                  <span class="section-kicker">{{ 'td.pendingDecisions' | t }}</span>
+                  <h3>🗳️ {{ votaciones().length }} {{ 'td.pendingVotes' | t }}</h3>
                 </div>
-                <button class="secondary-btn pending-btn" type="button" (click)="tripNav.setActive('votaciones')">Ver votaciones</button>
+                <button class="secondary-btn pending-btn" type="button" (click)="tripNav.setActive('votaciones')">{{ 'td.seeVotes' | t }}</button>
               </div>
-              <p class="empty-hint">Hay propuestas esperando vuestros votos.</p>
+              <p class="empty-hint">{{ 'td.proposalsWaiting' | t }}</p>
             </div>
           }
 
@@ -84,8 +84,8 @@
           <div class="panel participants-panel">
             <div class="panel-heading">
               <div>
-                <h3>Participantes</h3>
-                <p class="panel-sub">Quién viaja contigo en «{{ viaje.nombre }}».</p>
+                <h3>{{ 'td.participants' | t }}</h3>
+                <p class="panel-sub">{{ 'td.whoTravels' | t }} «{{ viaje.nombre }}».</p>
               </div>
             </div>
 
@@ -98,12 +98,12 @@
                     <small>{{ creador.email }}</small>
                   </div>
                 </div>
-                <span class="organizer-tag">Organizador</span>
+                <span class="organizer-tag">{{ 'td.organizer' | t }}</span>
               </div>
             }
 
             @if (participants().length === 0) {
-              <p class="empty-hint">Todavía no hay participantes. Invita a tu grupo.</p>
+              <p class="empty-hint">{{ 'td.noParticipants' | t }}</p>
             } @else {
               @for (p of participants(); track p.email) {
                 <div class="participant-row">
@@ -117,10 +117,10 @@
                   <div class="participant-actions">
                     @if (esOrganizador) {
                       <span class="rol-badge" [class.rol-editor]="rolDe(p.email) === 'EDITOR'">{{ rolDe(p.email) }}</span>
-                      <button class="text-btn" type="button" (click)="abrirPermiso(p)">Permisos</button>
+                      <button class="text-btn" type="button" (click)="abrirPermiso(p)">{{ 'td.permissions' | t }}</button>
                     }
                     @if (puedeEditar()) {
-                      <button class="text-btn remove-btn" type="button" (click)="removeParticipante(p.email)">Quitar</button>
+                      <button class="text-btn remove-btn" type="button" (click)="removeParticipante(p.email)">{{ 'td.remove' | t }}</button>
                     }
                   </div>
                 </div>
@@ -131,10 +131,10 @@
               <form class="add-participant" [formGroup]="addForm" (ngSubmit)="addParticipante()" novalidate>
                 <input type="email" formControlName="email" placeholder="correo@ejemplo.com" autocomplete="off">
                 <button class="secondary-btn add-btn" type="submit" [disabled]="adding()">
-                  {{ adding() ? 'Invitando…' : '＋ Invitar' }}
+                  {{ adding() ? ('td.inviting' | t) : ('＋ ' + ('td.invite' | t)) }}
                 </button>
               </form>
-              <small class="add-hint">Solo puedes invitar a personas con cuenta en Triplan. Recibirán la invitación en su cuenta y aparecerán aquí cuando la acepten.</small>
+              <small class="add-hint">{{ 'td.addHint' | t }}</small>
               @if (partError()) { <p class="login-error" role="alert">{{ partError() }}</p> }
               @if (partInfo()) { <p class="part-info" role="status">{{ partInfo() }}</p> }
             }
@@ -143,48 +143,48 @@
         @case ('gastos') {
           <div class="section-header">
             <div>
-              <span class="eyebrow">DINERO</span>
-              <h2>💸 Gastos</h2>
-              <p>Controla el presupuesto del viaje sin discusiones.</p>
+              <span class="eyebrow">{{ 'td.money' | t }}</span>
+              <h2>💸 {{ 'td.expensesTitle' | t }}</h2>
+              <p>{{ 'td.expensesSub' | t }}</p>
             </div>
             @if (puedeEditar()) {
               <div class="section-actions">
-                <button class="secondary-btn" type="button" (click)="abrirBudgetForm()">✏️ Editar presupuesto</button>
-                <button class="primary-btn" type="button" (click)="abrirGastoForm()">＋ Añadir gasto</button>
+                <button class="secondary-btn" type="button" (click)="abrirBudgetForm()">✏️ {{ 'td.editBudget' | t }}</button>
+                <button class="primary-btn" type="button" (click)="abrirGastoForm()">＋ {{ 'td.addExpense' | t }}</button>
               </div>
             }
           </div>
 
           <div class="money-cards">
             <div class="money-card">
-              <span>Presupuesto</span>
+              <span>{{ 'td.budget' | t }}</span>
               <strong>{{ viaje.presupuesto }} €</strong>
-              <small>total del viaje</small>
+              <small>{{ 'td.tripTotal' | t }}</small>
             </div>
             <div class="money-card">
-              <span>Gastado</span>
+              <span>{{ 'td.spent' | t }}</span>
               <strong>{{ totalGastado() | number: '1.0-2' }} €</strong>
-              <small>{{ gastos().length + gastosDeActividades().length }} movimiento(s)</small>
+              <small>{{ gastos().length + gastosDeActividades().length }} {{ 'td.movements' | t }}</small>
             </div>
             <div class="money-card">
-              <span>Queda</span>
+              <span>{{ 'td.left' | t }}</span>
               <strong [class.negativo]="restante() < 0">{{ restante() | number: '1.0-2' }} €</strong>
-              <small>incluye {{ costeActividades() | number: '1.0-2' }} € de actividades</small>
+              <small>{{ 'td.includes' | t }} {{ costeActividades() | number: '1.0-2' }} {{ 'td.ofActivities' | t }}</small>
             </div>
           </div>
 
           <div class="panel">
             <div class="panel-heading">
               <div>
-                <span class="section-kicker">MOVIMIENTOS</span>
-                <h3>Gastos del viaje</h3>
+                <span class="section-kicker">{{ 'td.movementsKicker' | t }}</span>
+                <h3>{{ 'td.tripExpenses' | t }}</h3>
               </div>
             </div>
 
             @if (gastosError()) {
               <p class="empty-hint">{{ gastosError() }}</p>
             } @else if (gastos().length === 0 && gastosDeActividades().length === 0) {
-              <p class="empty-hint">Todavía no hay gastos. Añade uno, o pon coste a una actividad del itinerario.</p>
+              <p class="empty-hint">{{ 'td.noExpenses' | t }}</p>
             } @else {
               @for (g of gastos(); track g.id) {
                 <div class="gasto-row">
@@ -192,13 +192,13 @@
                     <span class="gasto-ico">💸</span>
                     <div>
                       <strong>{{ g.concepto }}</strong>
-                      <small>{{ g.categoria || 'Sin categoría' }} · {{ g.fecha | date: 'dd/MM/yyyy' }}@if (g.pagadoPor) { · creado por {{ g.pagadoPor }} }</small>
+                      <small>{{ g.categoria || ('td.noCategory' | t) }} · {{ g.fecha | date: 'dd/MM/yyyy' }}@if (g.pagadoPor) { · {{ 'td.createdByExpense' | t }} {{ g.pagadoPor }} }</small>
                     </div>
                   </div>
                   <div class="gasto-right">
                     <span class="gasto-amount">{{ g.cantidad | number: '1.0-2' }} €</span>
                     @if (puedeEditar()) {
-                      <button class="text-btn remove-btn" type="button" (click)="eliminarGasto(g.id)">Quitar</button>
+                      <button class="text-btn remove-btn" type="button" (click)="eliminarGasto(g.id)">{{ 'td.remove' | t }}</button>
                     }
                   </div>
                 </div>
@@ -209,12 +209,12 @@
                     <span class="gasto-ico gasto-ico-act">📅</span>
                     <div>
                       <strong>{{ a.titulo }}</strong>
-                      <small>Actividad · {{ a.fecha | date: 'dd/MM/yyyy' }}</small>
+                      <small>{{ 'td.activityWord' | t }} · {{ a.fecha | date: 'dd/MM/yyyy' }}</small>
                     </div>
                   </div>
                   <div class="gasto-right">
                     <span class="gasto-amount">{{ a.coste | number: '1.0-2' }} €</span>
-                    <button class="text-btn" type="button" (click)="tripNav.setActive('itinerario')">Ver</button>
+                    <button class="text-btn" type="button" (click)="tripNav.setActive('itinerario')">{{ 'td.see' | t }}</button>
                   </div>
                 </div>
               }
@@ -225,9 +225,9 @@
           <div class="panel reparto-panel">
             <div class="panel-heading">
               <div>
-                <span class="section-kicker">REPARTO</span>
-                <h3>Cuánto consume cada viajero</h3>
-                <p class="panel-sub">Cada gasto/actividad se divide solo entre quienes participan.</p>
+                <span class="section-kicker">{{ 'td.split' | t }}</span>
+                <h3>{{ 'td.splitTitle' | t }}</h3>
+                <p class="panel-sub">{{ 'td.splitSub' | t }}</p>
               </div>
             </div>
             @for (r of repartoPorPersona(); track r.email) {
@@ -237,7 +237,7 @@
               </div>
             }
             <div class="reparto-row reparto-total">
-              <span>Total</span>
+              <span>{{ 'td.total' | t }}</span>
               <strong>{{ totalGastado() | number: '1.0-2' }} €</strong>
             </div>
           </div>
@@ -245,19 +245,19 @@
         @case ('itinerario') {
           <div class="section-header">
             <div>
-              <span class="eyebrow">ORGANIZACIÓN</span>
-              <h2>📅 Itinerario</h2>
-              <p>Todo lo que tenéis planeado, día por día.</p>
+              <span class="eyebrow">{{ 'td.organization' | t }}</span>
+              <h2>📅 {{ 'td.itineraryTitle' | t }}</h2>
+              <p>{{ 'td.itinerarySub' | t }}</p>
             </div>
             @if (puedeEditar()) {
-              <button class="primary-btn" type="button" (click)="abrirActividadForm()">＋ Añadir actividad</button>
+              <button class="primary-btn" type="button" (click)="abrirActividadForm()">＋ {{ 'td.addActivity' | t }}</button>
             }
           </div>
 
           @if (actividadesError()) {
             <p class="empty-hint panel">{{ actividadesError() }}</p>
           } @else if (actividades().length === 0) {
-            <p class="empty-hint panel">Todavía no hay actividades. Añade la primera.</p>
+            <p class="empty-hint panel">{{ 'td.noActivities' | t }}</p>
           } @else {
             @for (dia of itinerarioPorDia(); track dia.fecha) {
               <div class="itinerario-dia">
@@ -270,15 +270,15 @@
                         <strong>{{ a.titulo }}</strong>
                         @if (a.ubicacion) { <small class="actividad-ubic">📍 {{ a.ubicacion }}</small> }
                         @if (a.coste && a.coste > 0) {
-                          <small class="actividad-coste">💰 {{ a.coste | number: '1.0-2' }} € · {{ (a.coste / totalPersonas()) | number: '1.0-2' }} € / persona</small>
+                          <small class="actividad-coste">💰 {{ a.coste | number: '1.0-2' }} € · {{ (a.coste / totalPersonas()) | number: '1.0-2' }} € {{ 'td.perPersonSlash' | t }}</small>
                         }
                         @if (a.descripcion) { <p class="actividad-desc">{{ a.descripcion }}</p> }
-                        <small class="actividad-meta">{{ a.categoria || 'General' }}@if (a.creadoPor) { · creada por {{ a.creadoPor }} }</small>
+                        <small class="actividad-meta">{{ a.categoria || ('td.general' | t) }}@if (a.creadoPor) { · {{ 'td.createdByActivity' | t }} {{ a.creadoPor }} }</small>
                       </div>
                       @if (puedeEditar()) {
                         <div class="actividad-acciones">
-                          <button class="text-btn" type="button" (click)="abrirEditarActividad(a)">Editar</button>
-                          <button class="text-btn remove-btn" type="button" (click)="eliminarActividad(a.id)">Quitar</button>
+                          <button class="text-btn" type="button" (click)="abrirEditarActividad(a)">{{ 'td.edit' | t }}</button>
+                          <button class="text-btn remove-btn" type="button" (click)="eliminarActividad(a.id)">{{ 'td.remove' | t }}</button>
                         </div>
                       }
                     </div>
@@ -291,30 +291,30 @@
         @case ('votaciones') {
           <div class="section-header">
             <div>
-              <span class="eyebrow">DECISIONES</span>
-              <h2>🗳️ Votaciones</h2>
-              <p>Proponed planes y decidid en grupo. Si gana, el organizador la convierte en actividad.</p>
+              <span class="eyebrow">{{ 'td.decisions' | t }}</span>
+              <h2>🗳️ {{ 'td.votesTitle' | t }}</h2>
+              <p>{{ 'td.votesSub' | t }}</p>
             </div>
             @if (puedeEditar()) {
-              <button class="primary-btn" type="button" (click)="abrirVotacionForm()">＋ Nueva votación</button>
+              <button class="primary-btn" type="button" (click)="abrirVotacionForm()">＋ {{ 'td.newVote' | t }}</button>
             }
           </div>
 
           @if (votacionesError()) {
             <p class="empty-hint panel">{{ votacionesError() }}</p>
           } @else if (votaciones().length === 0) {
-            <p class="empty-hint panel">No hay votaciones. Crea la primera y decidid en grupo.</p>
+            <p class="empty-hint panel">{{ 'td.noVotes' | t }}</p>
           } @else {
             <div class="votaciones-grid">
               @for (v of votaciones(); track v.id) {
                 <article class="votacion-card">
-                  <span class="trip-badge owner-badge">{{ v.categoria || 'Propuesta' }}</span>
+                  <span class="trip-badge owner-badge">{{ v.categoria || ('td.proposal' | t) }}</span>
                   <h3>{{ v.titulo }}</h3>
                   <p class="votacion-info">
                     {{ v.fecha | date: 'dd/MM/yyyy' }}@if (v.hora) { · {{ v.hora }} }@if (v.ubicacion) { · 📍 {{ v.ubicacion }} }
                   </p>
                   @if (v.coste && v.coste > 0) {
-                    <p class="votacion-coste">💰 {{ v.coste | number: '1.0-2' }} € · {{ (v.coste / totalPersonas()) | number: '1.0-2' }} € / persona</p>
+                    <p class="votacion-coste">💰 {{ v.coste | number: '1.0-2' }} € · {{ (v.coste / totalPersonas()) | number: '1.0-2' }} € {{ 'td.perPersonSlash' | t }}</p>
                   }
                   @if (v.descripcion) { <p class="votacion-desc">{{ v.descripcion }}</p> }
 
@@ -322,23 +322,23 @@
                     <span class="tally-si">👍 {{ v.votosAFavor || 0 }}</span>
                     <span class="tally-no">👎 {{ v.votosEnContra || 0 }}</span>
                     <span class="tally-result">
-                      @if ((v.votosAFavor || 0) > (v.votosEnContra || 0)) { Gana el Sí }
-                      @else if ((v.votosEnContra || 0) > (v.votosAFavor || 0)) { Gana el No }
-                      @else { Empate }
+                      @if ((v.votosAFavor || 0) > (v.votosEnContra || 0)) { {{ 'td.yesWins' | t }} }
+                      @else if ((v.votosEnContra || 0) > (v.votosAFavor || 0)) { {{ 'td.noWins' | t }} }
+                      @else { {{ 'td.tie' | t }} }
                     </span>
                   </div>
 
                   @if (puedeVotar()) {
                     <div class="votacion-vote">
-                      <button class="vote-btn" [class.active]="v.miVoto === true" type="button" (click)="votar(v.id, true)">👍 A favor</button>
-                      <button class="vote-btn vote-no" [class.active]="v.miVoto === false" type="button" (click)="votar(v.id, false)">👎 En contra</button>
+                      <button class="vote-btn" [class.active]="v.miVoto === true" type="button" (click)="votar(v.id, true)">👍 {{ 'td.inFavor' | t }}</button>
+                      <button class="vote-btn vote-no" [class.active]="v.miVoto === false" type="button" (click)="votar(v.id, false)">👎 {{ 'td.against' | t }}</button>
                     </div>
                   }
 
                   @if (puedeEditar()) {
                     <div class="votacion-admin">
-                      <button class="secondary-btn" type="button" (click)="convertirVotacion(v.id)">✅ Crear actividad</button>
-                      <button class="danger-btn" type="button" (click)="eliminarVotacion(v.id)">🗑️ Eliminar</button>
+                      <button class="secondary-btn" type="button" (click)="convertirVotacion(v.id)">✅ {{ 'td.createActivityBtn' | t }}</button>
+                      <button class="danger-btn" type="button" (click)="eliminarVotacion(v.id)">🗑️ {{ 'td.delete' | t }}</button>
                     </div>
                   }
                 </article>
@@ -349,37 +349,37 @@
         @default {
           <div class="section-header">
             <div>
-              <span class="eyebrow">PRÓXIMAMENTE</span>
+              <span class="eyebrow">{{ 'td.soon' | t }}</span>
               <h2>{{ activeMeta().icon }} {{ activeMeta().label }}</h2>
-              <p>Estamos construyendo esta sección.</p>
+              <p>{{ 'td.building' | t }}</p>
             </div>
           </div>
           <div class="empty-hint panel soon-panel">
-            🚧 La sección «{{ activeMeta().label }}» estará disponible en una próxima fase.
+            🚧 {{ 'td.sectionSoonPre' | t }} «{{ activeMeta().label }}» {{ 'td.sectionSoonPost' | t }}
           </div>
         }
       }
   </div>
 } @else {
-  <p class="empty-hint panel">No se ha encontrado este viaje.</p>
+  <p class="empty-hint panel">{{ 'td.notFound' | t }}</p>
 }
 
 <!-- Modal: editar viaje -->
 <div class="modal" [class.open]="showEdit()">
   <div class="modal-box">
-    <button class="modal-close" type="button" (click)="cerrarEdit()" aria-label="Cerrar">×</button>
+    <button class="modal-close" type="button" (click)="cerrarEdit()" [attr.aria-label]="'common.close' | t">×</button>
     <div class="modal-icon">✏️</div>
-    <h2>Editar viaje</h2>
+    <h2>{{ 'td.editTrip' | t }}</h2>
 
     <form class="trip-form" [formGroup]="editForm" (ngSubmit)="guardarEdit()" novalidate>
-      <label for="e-nombre">Nombre del viaje</label>
+      <label for="e-nombre">{{ 'trips.tripName' | t }}</label>
       <input id="e-nombre" type="text" formControlName="nombre" maxlength="60">
 
-      <label for="e-destino">Destino (ciudad)</label>
+      <label for="e-destino">{{ 'trips.destination' | t }}</label>
       <div class="city-autocomplete">
-        <input id="e-destino" type="text" formControlName="destino" placeholder="Escribe una ciudad…" autocomplete="off">
+        <input id="e-destino" type="text" formControlName="destino" [placeholder]="'trips.destinationPh' | t" autocomplete="off">
         @if (buscandoCiudadEdit()) {
-          <span class="city-loading">Buscando…</span>
+          <span class="city-loading">{{ 'trips.searching' | t }}</span>
         }
         @if (ciudadesEdit().length > 0) {
           <ul class="city-suggestions">
@@ -394,22 +394,22 @@
       @if (ciudadSeleccionadaEdit()) {
         <small class="city-ok">✓ {{ ciudadSeleccionadaEdit() }}</small>
       } @else {
-        <small class="city-hint">Elige una ciudad de la lista de sugerencias.</small>
+        <small class="city-hint">{{ 'trips.cityHint' | t }}</small>
       }
 
-      <label for="e-ini">Fecha de inicio</label>
+      <label for="e-ini">{{ 'trips.startDate' | t }}</label>
       <input id="e-ini" type="date" formControlName="fechaInicio">
 
-      <label for="e-fin">Fecha de fin</label>
+      <label for="e-fin">{{ 'trips.endDate' | t }}</label>
       <input id="e-fin" type="date" formControlName="fechaFin">
 
-      <label for="e-pre">Presupuesto (€)</label>
+      <label for="e-pre">{{ 'trips.budget' | t }}</label>
       <input id="e-pre" type="number" formControlName="presupuesto" min="1" step="1">
 
       @if (editError()) { <p class="login-error" role="alert">{{ editError() }}</p> }
 
       <button class="primary-btn" type="submit" [disabled]="savingEdit()">
-        {{ savingEdit() ? 'Guardando…' : 'Guardar cambios' }}
+        {{ savingEdit() ? ('td.saving' | t) : ('td.saveChanges' | t) }}
       </button>
     </form>
   </div>
@@ -418,43 +418,43 @@
 <!-- Modal: nueva votación -->
 <div class="modal" [class.open]="showVotacionForm()">
   <div class="modal-box">
-    <button class="modal-close" type="button" (click)="cerrarVotacionForm()" aria-label="Cerrar">×</button>
+    <button class="modal-close" type="button" (click)="cerrarVotacionForm()" [attr.aria-label]="'common.close' | t">×</button>
     <div class="modal-icon">🗳️</div>
-    <h2>Nueva votación</h2>
+    <h2>{{ 'td.newVote' | t }}</h2>
 
     <form class="trip-form" [formGroup]="votacionForm" (ngSubmit)="crearVotacion()" novalidate>
-      <label for="v-titulo">Título de la propuesta</label>
-      <input id="v-titulo" type="text" formControlName="titulo" maxlength="150" placeholder="Ej. Ir al oceanario">
+      <label for="v-titulo">{{ 'td.proposalTitle' | t }}</label>
+      <input id="v-titulo" type="text" formControlName="titulo" maxlength="150" [placeholder]="'td.proposalTitlePh' | t">
 
-      <label for="v-fecha">Fecha</label>
+      <label for="v-fecha">{{ 'td.date' | t }}</label>
       <input id="v-fecha" type="date" formControlName="fecha">
 
-      <label for="v-hora">Hora (opcional)</label>
+      <label for="v-hora">{{ 'td.timeOpt' | t }}</label>
       <input id="v-hora" type="time" formControlName="hora">
 
-      <label for="v-ubic">Ubicación (opcional)</label>
+      <label for="v-ubic">{{ 'td.locationOpt' | t }}</label>
       <input id="v-ubic" type="text" formControlName="ubicacion" maxlength="150">
 
-      <label for="v-cat">Categoría</label>
+      <label for="v-cat">{{ 'td.category' | t }}</label>
       <select id="v-cat" formControlName="categoria">
-        <option value="Visita">Visita</option>
-        <option value="Comida">Comida</option>
-        <option value="Transporte">Transporte</option>
-        <option value="Ocio">Ocio</option>
-        <option value="Alojamiento">Alojamiento</option>
-        <option value="Otros">Otros</option>
+        <option value="Visita">{{ 'td.catVisita' | t }}</option>
+        <option value="Comida">{{ 'td.catComida' | t }}</option>
+        <option value="Transporte">{{ 'td.catTransporte' | t }}</option>
+        <option value="Ocio">{{ 'td.catOcio' | t }}</option>
+        <option value="Alojamiento">{{ 'td.catAlojamiento' | t }}</option>
+        <option value="Otros">{{ 'td.catOtros' | t }}</option>
       </select>
 
-      <label for="v-coste">Coste (€, opcional)</label>
+      <label for="v-coste">{{ 'td.costOpt' | t }}</label>
       <input id="v-coste" type="number" formControlName="coste" min="0" step="0.01" placeholder="0">
 
-      <label for="v-desc">Descripción (opcional)</label>
+      <label for="v-desc">{{ 'td.descOpt' | t }}</label>
       <input id="v-desc" type="text" formControlName="descripcion" maxlength="500">
 
       @if (votacionFormError()) { <p class="login-error" role="alert">{{ votacionFormError() }}</p> }
 
       <button class="primary-btn" type="submit" [disabled]="savingVotacion()">
-        {{ savingVotacion() ? 'Creando…' : 'Crear votación' }}
+        {{ savingVotacion() ? ('td.creating' | t) : ('td.createVote' | t) }}
       </button>
     </form>
   </div>
@@ -463,40 +463,40 @@
 <!-- Modal: añadir actividad -->
 <div class="modal" [class.open]="showActividadForm()">
   <div class="modal-box">
-    <button class="modal-close" type="button" (click)="cerrarActividadForm()" aria-label="Cerrar">×</button>
+    <button class="modal-close" type="button" (click)="cerrarActividadForm()" [attr.aria-label]="'common.close' | t">×</button>
     <div class="modal-icon">📅</div>
-    <h2>{{ editandoActividadId() ? 'Editar actividad' : 'Añadir actividad' }}</h2>
+    <h2>{{ (editandoActividadId() ? 'td.editActivity' : 'td.addActivity') | t }}</h2>
 
     <form class="trip-form" [formGroup]="actividadForm" (ngSubmit)="guardarActividad()" novalidate>
-      <label for="a-titulo">Título</label>
-      <input id="a-titulo" type="text" formControlName="titulo" maxlength="150" placeholder="Ej. Visita a la Torre de Belém">
+      <label for="a-titulo">{{ 'td.title' | t }}</label>
+      <input id="a-titulo" type="text" formControlName="titulo" maxlength="150" [placeholder]="'td.activityTitlePh' | t">
 
-      <label for="a-fecha">Fecha</label>
+      <label for="a-fecha">{{ 'td.date' | t }}</label>
       <input id="a-fecha" type="date" formControlName="fecha">
 
-      <label for="a-hora">Hora (opcional)</label>
+      <label for="a-hora">{{ 'td.timeOpt' | t }}</label>
       <input id="a-hora" type="time" formControlName="hora">
 
-      <label for="a-ubic">Ubicación (opcional)</label>
-      <input id="a-ubic" type="text" formControlName="ubicacion" maxlength="150" placeholder="Ej. Belém">
+      <label for="a-ubic">{{ 'td.locationOpt' | t }}</label>
+      <input id="a-ubic" type="text" formControlName="ubicacion" maxlength="150" [placeholder]="'td.locationPh' | t">
 
-      <label for="a-cat">Categoría</label>
+      <label for="a-cat">{{ 'td.category' | t }}</label>
       <select id="a-cat" formControlName="categoria">
-        <option value="Visita">Visita</option>
-        <option value="Comida">Comida</option>
-        <option value="Transporte">Transporte</option>
-        <option value="Ocio">Ocio</option>
-        <option value="Alojamiento">Alojamiento</option>
-        <option value="Otros">Otros</option>
+        <option value="Visita">{{ 'td.catVisita' | t }}</option>
+        <option value="Comida">{{ 'td.catComida' | t }}</option>
+        <option value="Transporte">{{ 'td.catTransporte' | t }}</option>
+        <option value="Ocio">{{ 'td.catOcio' | t }}</option>
+        <option value="Alojamiento">{{ 'td.catAlojamiento' | t }}</option>
+        <option value="Otros">{{ 'td.catOtros' | t }}</option>
       </select>
 
-      <label for="a-coste">Coste (€, opcional)</label>
+      <label for="a-coste">{{ 'td.costOpt' | t }}</label>
       <input id="a-coste" type="number" formControlName="coste" min="0" step="0.01" placeholder="0">
 
-      <label for="a-desc">Descripción (opcional)</label>
+      <label for="a-desc">{{ 'td.descOpt' | t }}</label>
       <input id="a-desc" type="text" formControlName="descripcion" maxlength="500">
 
-      <label>¿Quién participa? (reparte el coste)</label>
+      <label>{{ 'td.whoParticipatesCost' | t }}</label>
       <div class="participantes-check">
         @for (p of personas(); track p.email) {
           <label class="check-opt">
@@ -509,7 +509,7 @@
       @if (actividadFormError()) { <p class="login-error" role="alert">{{ actividadFormError() }}</p> }
 
       <button class="primary-btn" type="submit" [disabled]="savingActividad()">
-        {{ savingActividad() ? 'Guardando…' : (editandoActividadId() ? 'Guardar cambios' : 'Añadir actividad') }}
+        {{ savingActividad() ? ('td.saving' | t) : ((editandoActividadId() ? 'td.saveChanges' : 'td.addActivity') | t) }}
       </button>
     </form>
   </div>
@@ -518,19 +518,19 @@
 <!-- Modal: permisos de un participante -->
 <div class="modal" [class.open]="showPermisoForm()">
   <div class="modal-box">
-    <button class="modal-close" type="button" (click)="cerrarPermiso()" aria-label="Cerrar">×</button>
+    <button class="modal-close" type="button" (click)="cerrarPermiso()" [attr.aria-label]="'common.close' | t">×</button>
     <div class="modal-icon">🔑</div>
-    <h2>Permisos</h2>
+    <h2>{{ 'td.permissions' | t }}</h2>
     @if (permisoTarget(); as t) {
-      <p class="confirm-text">Rol de <strong>{{ t.nombre }}</strong> en este viaje.</p>
+      <p class="confirm-text">{{ 'td.roleOfPre' | t }} <strong>{{ t.nombre }}</strong> {{ 'td.roleOfPost' | t }}</p>
       <div class="trip-form">
-        <label for="p-rol">Rol</label>
+        <label for="p-rol">{{ 'td.role' | t }}</label>
         <select id="p-rol" [formControl]="permisoRol">
-          <option value="VOTANTE">Votante — solo ver y votar</option>
-          <option value="EDITOR">Editor — modifica todo, salvo borrar el viaje</option>
+          <option value="VOTANTE">{{ 'td.roleVotante' | t }}</option>
+          <option value="EDITOR">{{ 'td.roleEditor' | t }}</option>
         </select>
         <button class="primary-btn" type="button" [disabled]="savingPermiso()" (click)="guardarPermiso()">
-          {{ savingPermiso() ? 'Guardando…' : 'Guardar permisos' }}
+          {{ savingPermiso() ? ('td.saving' | t) : ('td.savePermissions' | t) }}
         </button>
       </div>
     }
@@ -540,15 +540,15 @@
 <!-- Modal: editar presupuesto -->
 <div class="modal" [class.open]="showBudgetForm()">
   <div class="modal-box">
-    <button class="modal-close" type="button" (click)="cerrarBudgetForm()" aria-label="Cerrar">×</button>
+    <button class="modal-close" type="button" (click)="cerrarBudgetForm()" [attr.aria-label]="'common.close' | t">×</button>
     <div class="modal-icon">💰</div>
-    <h2>Editar presupuesto</h2>
+    <h2>{{ 'td.editBudget' | t }}</h2>
     <div class="trip-form">
-      <label for="b-pre">Presupuesto total (€)</label>
-      <input id="b-pre" type="number" [formControl]="budgetControl" min="1" step="1" placeholder="Ej. 800" (keyup.enter)="guardarBudget()">
+      <label for="b-pre">{{ 'td.totalBudget' | t }}</label>
+      <input id="b-pre" type="number" [formControl]="budgetControl" min="1" step="1" [placeholder]="'trips.budgetPh' | t" (keyup.enter)="guardarBudget()">
       @if (budgetError()) { <p class="login-error" role="alert">{{ budgetError() }}</p> }
       <button class="primary-btn" type="button" [disabled]="savingBudget()" (click)="guardarBudget()">
-        {{ savingBudget() ? 'Guardando…' : 'Guardar presupuesto' }}
+        {{ savingBudget() ? ('td.saving' | t) : ('td.saveBudget' | t) }}
       </button>
     </div>
   </div>
@@ -557,30 +557,30 @@
 <!-- Modal: añadir gasto -->
 <div class="modal" [class.open]="showGastoForm()">
   <div class="modal-box">
-    <button class="modal-close" type="button" (click)="cerrarGastoForm()" aria-label="Cerrar">×</button>
+    <button class="modal-close" type="button" (click)="cerrarGastoForm()" [attr.aria-label]="'common.close' | t">×</button>
     <div class="modal-icon">💸</div>
-    <h2>Añadir gasto</h2>
+    <h2>{{ 'td.addExpense' | t }}</h2>
 
     <form class="trip-form" [formGroup]="gastoForm" (ngSubmit)="crearGasto()" novalidate>
-      <label for="g-concepto">Concepto</label>
-      <input id="g-concepto" type="text" formControlName="concepto" maxlength="150" placeholder="Ej. Cena de bienvenida">
+      <label for="g-concepto">{{ 'td.concept' | t }}</label>
+      <input id="g-concepto" type="text" formControlName="concepto" maxlength="150" [placeholder]="'td.conceptPh' | t">
 
-      <label for="g-cantidad">Cantidad (€)</label>
-      <input id="g-cantidad" type="number" formControlName="cantidad" min="0.01" step="0.01" placeholder="Ej. 60">
+      <label for="g-cantidad">{{ 'td.amount' | t }}</label>
+      <input id="g-cantidad" type="number" formControlName="cantidad" min="0.01" step="0.01" [placeholder]="'td.amountPh' | t">
 
-      <label for="g-categoria">Categoría</label>
+      <label for="g-categoria">{{ 'td.category' | t }}</label>
       <select id="g-categoria" formControlName="categoria">
-        <option value="Comida">Comida</option>
-        <option value="Alojamiento">Alojamiento</option>
-        <option value="Transporte">Transporte</option>
-        <option value="Ocio">Ocio</option>
-        <option value="Otros">Otros</option>
+        <option value="Comida">{{ 'td.catComida' | t }}</option>
+        <option value="Alojamiento">{{ 'td.catAlojamiento' | t }}</option>
+        <option value="Transporte">{{ 'td.catTransporte' | t }}</option>
+        <option value="Ocio">{{ 'td.catOcio' | t }}</option>
+        <option value="Otros">{{ 'td.catOtros' | t }}</option>
       </select>
 
-      <label for="g-fecha">Fecha</label>
+      <label for="g-fecha">{{ 'td.date' | t }}</label>
       <input id="g-fecha" type="date" formControlName="fecha">
 
-      <label>¿Quién participa en el gasto?</label>
+      <label>{{ 'td.whoParticipatesExpense' | t }}</label>
       <div class="participantes-check">
         @for (p of personas(); track p.email) {
           <label class="check-opt">
@@ -593,7 +593,7 @@
       @if (gastoFormError()) { <p class="login-error" role="alert">{{ gastoFormError() }}</p> }
 
       <button class="primary-btn" type="submit" [disabled]="savingGasto()">
-        {{ savingGasto() ? 'Guardando…' : 'Añadir gasto' }}
+        {{ savingGasto() ? ('td.saving' | t) : ('td.addExpense' | t) }}
       </button>
     </form>
   </div>
@@ -602,14 +602,14 @@
 <!-- Modal: confirmar eliminación -->
 <div class="modal" [class.open]="showDeleteConfirm()">
   <div class="modal-box">
-    <button class="modal-close" type="button" (click)="cancelarEliminar()" aria-label="Cerrar">×</button>
+    <button class="modal-close" type="button" (click)="cancelarEliminar()" [attr.aria-label]="'common.close' | t">×</button>
     <div class="modal-icon">🗑️</div>
-    <h2>Eliminar viaje</h2>
-    <p class="confirm-text">¿Seguro que quieres eliminar «{{ trip()?.nombre }}»? Esta acción no se puede deshacer.</p>
+    <h2>{{ 'td.deleteTrip' | t }}</h2>
+    <p class="confirm-text">{{ 'td.confirmDeletePre' | t }} «{{ trip()?.nombre }}»{{ 'td.confirmDeletePost' | t }}</p>
     <div class="confirm-actions">
-      <button class="secondary-btn" type="button" (click)="cancelarEliminar()">Cancelar</button>
+      <button class="secondary-btn" type="button" (click)="cancelarEliminar()">{{ 'td.cancel' | t }}</button>
       <button class="danger-btn" type="button" (click)="eliminar()" [disabled]="deleting()">
-        {{ deleting() ? 'Eliminando…' : 'Sí, eliminar' }}
+        {{ deleting() ? ('td.deleting' | t) : ('td.confirmDelete' | t) }}
       </button>
     </div>
   </div>

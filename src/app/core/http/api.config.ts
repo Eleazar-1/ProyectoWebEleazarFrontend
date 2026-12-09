@@ -18,6 +18,8 @@ export const ApiEndpoints = {
   usuario: (email: string) => `${API_BASE_URL}/usuario/${encodeURIComponent(email)}`,
   /** POST login */
   login: `${API_BASE_URL}/usuario/login`,
+  /** POST solicitar código de verificación de email (?email=) */
+  codigoVerificacion: `${API_BASE_URL}/usuario/codigo`,
   /** GET viajes de un usuario */
   viajesDeUsuario: (email: string) => `${API_BASE_URL}/usuario/${encodeURIComponent(email)}/viajes`,
   /** GET invitaciones pendientes de un usuario */

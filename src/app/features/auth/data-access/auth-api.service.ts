@@ -1,37 +1,46 @@
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { map, switchMap } from 'rxjs/operators';
+import { map } from 'rxjs/operators';
 import { AuthUser } from '../../../shared/models/user.model';
 import { UsuarioDto } from '../../../shared/models/usuario.model';
+import { AuthService } from '../../../core/auth/auth.service';
 import { UsuarioApiService } from './usuario-api.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthApiService {
   private readonly usuarioApi = inject(UsuarioApiService);
+  private readonly auth = inject(AuthService);
 
   /**
-   * Login: POST /usuario/login (no devuelve cuerpo) y, si va bien,
-   * recupera el usuario con GET /usuario/{email} para rellenar la sesión.
+   * Login: POST /usuario/login. El backend devuelve el token JWT (que guardamos
+   * para las siguientes peticiones) y los datos básicos del usuario.
    */
   login(email: string, password: string): Observable<AuthUser> {
     return this.usuarioApi.login({ email, password }).pipe(
-      switchMap(() => this.usuarioApi.getByEmail(email)),
-      map(toAuthUser),
+      map((resp) => {
+        this.auth.setToken(resp.token);
+        return {
+          name: resp.nombre?.trim() || nameFromEmail(resp.email),
+          email: resp.email,
+          avatar: resp.avatar,
+        };
+      }),
     );
   }
 
+  /** Solicita el código de verificación de email (paso previo al registro). */
+  solicitarCodigo(email: string): Observable<void> {
+    return this.usuarioApi.solicitarCodigo(email);
+  }
+
   /**
-   * Registro: POST /usuario y devuelve los datos básicos para la sesión.
+   * Registro: POST /usuario (con el código de verificación) y devuelve
+   * los datos básicos para la sesión.
    */
-  register(name: string, email: string, password: string): Observable<AuthUser> {
-    const nuevo: UsuarioDto = { nombre: name, email, password };
+  register(name: string, email: string, password: string, codigo: string): Observable<AuthUser> {
+    const nuevo: UsuarioDto = { nombre: name, email, password, codigo };
     return this.usuarioApi.crear(nuevo).pipe(map(() => ({ name, email })));
   }
-}
-
-/** Convierte el UsuarioDto del backend en el modelo de sesión del frontend. */
-function toAuthUser(dto: UsuarioDto): AuthUser {
-  return { name: dto.nombre?.trim() || nameFromEmail(dto.email), email: dto.email, avatar: dto.avatar };
 }
 
 function nameFromEmail(email: string): string {

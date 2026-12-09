@@ -1,32 +1,32 @@
 <section class="page-section active-section">
   <div class="section-header">
     <div>
-      <span class="section-kicker">TUS VIAJES</span>
-      <h2>Mis viajes</h2>
-      <p>Organiza, consulta y crea tus escapadas en grupo.</p>
+      <span class="section-kicker">{{ 'trips.kicker' | t }}</span>
+      <h2>{{ 'trips.title' | t }}</h2>
+      <p>{{ 'trips.subtitle' | t }}</p>
     </div>
-    <button class="primary-btn" type="button" (click)="abrirForm()">＋ Nuevo viaje</button>
+    <button class="primary-btn" type="button" (click)="abrirForm()">＋ {{ 'trips.new' | t }}</button>
   </div>
 
   <!-- Invitaciones pendientes -->
   @if (invitaciones().length > 0) {
     <div class="trips-block invitations-block">
-      <h3 class="block-title">📩 Invitaciones pendientes</h3>
+      <h3 class="block-title">📩 {{ 'trips.pendingInvites' | t }}</h3>
       <div class="trips-grid">
         @for (inv of invitaciones(); track inv.id) {
           <article class="trip-card invitation-card">
-            <span class="trip-badge invite-badge">Invitación</span>
+            <span class="trip-badge invite-badge">{{ 'trips.invitation' | t }}</span>
             <h3>{{ inv.viaje.nombre }}</h3>
             <p class="trip-sub">📍 {{ inv.viaje.destino }}</p>
             <p class="trip-dates">
               {{ inv.viaje.fechaInicio | date: 'dd/MM/yyyy' }} — {{ inv.viaje.fechaFin | date: 'dd/MM/yyyy' }}
             </p>
             @if (inv.viaje.creador; as org) {
-              <p class="trip-org">Te invita {{ org.nombre || org.email }}</p>
+              <p class="trip-org">{{ 'trips.invitesYou' | t }} {{ org.nombre || org.email }}</p>
             }
             <div class="invite-actions">
-              <button class="primary-btn accept-btn" type="button" (click)="aceptarInvitacion(inv.id)">Aceptar</button>
-              <button class="secondary-btn deny-btn" type="button" (click)="denegarInvitacion(inv.id)">Denegar</button>
+              <button class="primary-btn accept-btn" type="button" (click)="aceptarInvitacion(inv.id)">{{ 'trips.accept' | t }}</button>
+              <button class="secondary-btn deny-btn" type="button" (click)="denegarInvitacion(inv.id)">{{ 'trips.deny' | t }}</button>
             </div>
           </article>
         }
@@ -35,24 +35,24 @@
   }
 
   @if (loading()) {
-    <p class="empty-hint panel">Cargando tus viajes…</p>
+    <p class="empty-hint panel">{{ 'trips.loading' | t }}</p>
   } @else if (error()) {
     <p class="empty-hint panel">{{ error() }}</p>
   } @else {
     <!-- Viajes propios (organizador) -->
     <div class="trips-block">
-      <h3 class="block-title">Viajes propios <small>(organizador)</small></h3>
+      <h3 class="block-title">{{ 'trips.ownTrips' | t }} <small>{{ 'trips.organizerParen' | t }}</small></h3>
       @if (misViajes().length === 0) {
         <div class="empty-trip-state" style="display: flex;">
-          <h2>Tu próxima aventura empieza aquí</h2>
-          <p>Todavía no has creado ningún viaje. Crea el primero y empieza a organizarlo.</p>
-          <button class="primary-btn" type="button" (click)="abrirForm()" style="margin-top: 20px;">＋ Crear mi primer viaje</button>
+          <h2>{{ 'trips.emptyTitle' | t }}</h2>
+          <p>{{ 'trips.emptyText' | t }}</p>
+          <button class="primary-btn" type="button" (click)="abrirForm()" style="margin-top: 20px;">＋ {{ 'trips.createFirst' | t }}</button>
         </div>
       } @else {
         <div class="trips-grid">
           @for (viaje of misViajes(); track viaje.nombre) {
             <a class="trip-card" [routerLink]="['/trips', viaje.nombre]">
-              <span class="trip-badge owner-badge">Organizador</span>
+              <span class="trip-badge owner-badge">{{ 'trips.organizer' | t }}</span>
               <h3>{{ viaje.nombre }}</h3>
               <p class="trip-sub">📍 {{ viaje.destino }}</p>
               <p class="trip-dates">
@@ -68,18 +68,18 @@
     <!-- Viajes en los que participo -->
     @if (participo().length > 0) {
       <div class="trips-block">
-        <h3 class="block-title">Viajes en los que participo <small>(participante)</small></h3>
+        <h3 class="block-title">{{ 'trips.participantTrips' | t }} <small>{{ 'trips.participantParen' | t }}</small></h3>
         <div class="trips-grid">
           @for (viaje of participo(); track viaje.nombre) {
             <a class="trip-card participant-card" [routerLink]="['/trips', viaje.nombre]" [queryParams]="{ org: viaje.creador?.email }">
-              <span class="trip-badge participant-badge">Participante</span>
+              <span class="trip-badge participant-badge">{{ 'trips.participant' | t }}</span>
               <h3>{{ viaje.nombre }}</h3>
               <p class="trip-sub">📍 {{ viaje.destino }}</p>
               <p class="trip-dates">
                 {{ viaje.fechaInicio | date: 'dd/MM/yyyy' }} — {{ viaje.fechaFin | date: 'dd/MM/yyyy' }}
               </p>
               @if (viaje.creador; as org) {
-                <p class="trip-org">Organiza {{ org.nombre || org.email }}</p>
+                <p class="trip-org">{{ 'trips.organizes' | t }} {{ org.nombre || org.email }}</p>
               }
             </a>
           }
@@ -92,19 +92,19 @@
 <!-- Modal: crear viaje -->
 <div class="modal" [class.open]="showForm()">
   <div class="modal-box">
-    <button class="modal-close" type="button" (click)="cerrarForm()" aria-label="Cerrar">×</button>
+    <button class="modal-close" type="button" (click)="cerrarForm()" [attr.aria-label]="'common.close' | t">×</button>
     <div class="modal-icon">🧳</div>
-    <h2>Nuevo viaje</h2>
+    <h2>{{ 'trips.newTrip' | t }}</h2>
 
     <form class="trip-form" [formGroup]="form" (ngSubmit)="crear()" novalidate>
-      <label for="nombre">Nombre del viaje</label>
-      <input id="nombre" type="text" formControlName="nombre" placeholder="Ej. Escapada a Lisboa" maxlength="60">
+      <label for="nombre">{{ 'trips.tripName' | t }}</label>
+      <input id="nombre" type="text" formControlName="nombre" [placeholder]="'trips.tripNamePh' | t" maxlength="60">
 
-      <label for="destino">Destino (ciudad)</label>
+      <label for="destino">{{ 'trips.destination' | t }}</label>
       <div class="city-autocomplete">
-        <input id="destino" type="text" formControlName="destino" placeholder="Escribe una ciudad…" autocomplete="off">
+        <input id="destino" type="text" formControlName="destino" [placeholder]="'trips.destinationPh' | t" autocomplete="off">
         @if (buscandoCiudad()) {
-          <span class="city-loading">Buscando…</span>
+          <span class="city-loading">{{ 'trips.searching' | t }}</span>
         }
         @if (ciudades().length > 0) {
           <ul class="city-suggestions">
@@ -119,24 +119,24 @@
       @if (ciudadSeleccionada()) {
         <small class="city-ok">✓ {{ ciudadSeleccionada() }}</small>
       } @else {
-        <small class="city-hint">Elige una ciudad de la lista de sugerencias.</small>
+        <small class="city-hint">{{ 'trips.cityHint' | t }}</small>
       }
 
-      <label for="fechaInicio">Fecha de inicio</label>
+      <label for="fechaInicio">{{ 'trips.startDate' | t }}</label>
       <input id="fechaInicio" type="date" formControlName="fechaInicio">
 
-      <label for="fechaFin">Fecha de fin</label>
+      <label for="fechaFin">{{ 'trips.endDate' | t }}</label>
       <input id="fechaFin" type="date" formControlName="fechaFin">
 
-      <label for="presupuesto">Presupuesto (€)</label>
-      <input id="presupuesto" type="number" formControlName="presupuesto" min="1" step="1" placeholder="Ej. 800">
+      <label for="presupuesto">{{ 'trips.budget' | t }}</label>
+      <input id="presupuesto" type="number" formControlName="presupuesto" min="1" step="1" [placeholder]="'trips.budgetPh' | t">
 
       @if (formError()) {
         <p class="login-error" role="alert">{{ formError() }}</p>
       }
 
       <button class="primary-btn" type="submit" [disabled]="saving()">
-        {{ saving() ? 'Creando…' : 'Crear viaje' }}
+        {{ saving() ? ('trips.creating' | t) : ('trips.createTrip' | t) }}
       </button>
     </form>
   </div>

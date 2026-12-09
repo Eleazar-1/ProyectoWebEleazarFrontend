@@ -17,7 +17,9 @@
 
   @if (tripNav.visible()) {
     <div class="sidebar-trip">
-      <a routerLink="/trips" class="back-trips">{{ 'sidebar.backTrips' | t }}</a>
+      <a routerLink="/trips" class="back-trips" [attr.aria-label]="'sidebar.backTrips' | t" [title]="'sidebar.backTrips' | t">
+        <span class="back-arrow">←</span><span class="back-text">{{ 'sidebar.backTrips' | t }}</span>
+      </a>
       <p class="nav-label">{{ 'sidebar.myTrip' | t }}</p>
       <p class="sidebar-trip-name">{{ tripNav.tripName() }}</p>
       <nav>
@@ -39,9 +41,24 @@
 
     <div class="lang-row">
       <span class="lang-label">{{ 'sidebar.language' | t }}</span>
-      <div class="lang-flags">
-        @for (l of idiomas; track l.code) {
-          <button class="lang-flag-btn" type="button" [class.active]="i18n.idioma() === l.code" (click)="i18n.setIdioma(l.code)" [title]="l.nombre">{{ l.flag }}</button>
+      <div class="lang-dropdown" [class.open]="langOpen()">
+        @if (langOpen()) {
+          <button class="lang-backdrop" type="button" (click)="cerrarLang()" aria-label="Cerrar"></button>
+        }
+        <button class="lang-current" type="button" (click)="toggleLang()" [attr.aria-expanded]="langOpen()" [title]="idiomaActual().nombre">
+          <img class="lang-flag-img" [src]="'https://flagcdn.com/' + idiomaActual().iso + '.svg'" [alt]="idiomaActual().nombre" width="26" height="18">
+          <span class="lang-current-name">{{ idiomaActual().nombre }}</span>
+          <span class="lang-caret">▾</span>
+        </button>
+        @if (langOpen()) {
+          <div class="lang-menu" role="listbox">
+            @for (l of idiomas; track l.code) {
+              <button class="lang-option" type="button" [class.active]="i18n.idioma() === l.code" (click)="elegirIdioma(l.code)" role="option" [attr.aria-selected]="i18n.idioma() === l.code">
+                <img class="lang-flag-img" [src]="'https://flagcdn.com/' + l.iso + '.svg'" [alt]="l.nombre" width="26" height="18" loading="lazy">
+                <span>{{ l.nombre }}</span>
+              </button>
+            }
+          </div>
         }
       </div>
     </div>
@@ -60,32 +77,32 @@
 <!-- Modal: editar perfil -->
 <div class="modal" [class.open]="showProfile()">
   <div class="modal-box">
-    <button class="modal-close" type="button" (click)="cerrarPerfil()" aria-label="Cerrar">×</button>
+    <button class="modal-close" type="button" (click)="cerrarPerfil()" [attr.aria-label]="'common.close' | t">×</button>
     <div class="modal-icon">{{ profileForm.controls.avatar.value || '🙂' }}</div>
-    <h2>Editar perfil</h2>
+    <h2>{{ 'profile.title' | t }}</h2>
 
     <form class="profile-form" [formGroup]="profileForm" (ngSubmit)="guardarPerfil()" novalidate>
-      <label for="pf-nombre">Nombre</label>
-      <input id="pf-nombre" type="text" formControlName="nombre" maxlength="60" placeholder="Tu nombre">
+      <label for="pf-nombre">{{ 'profile.name' | t }}</label>
+      <input id="pf-nombre" type="text" formControlName="nombre" maxlength="60" [placeholder]="'profile.namePh' | t">
 
-      <label>Avatar</label>
+      <label>{{ 'profile.avatar' | t }}</label>
       <div class="avatar-picker">
         @for (a of avatares; track a) {
           <button type="button" class="avatar-opt" [class.active]="profileForm.controls.avatar.value === a" (click)="seleccionarAvatar(a)">{{ a }}</button>
         }
       </div>
 
-      <p class="profile-section">Cambiar contraseña (opcional)</p>
-      <label for="pf-pass">Nueva contraseña</label>
-      <input id="pf-pass" type="password" formControlName="password" autocomplete="new-password" placeholder="Déjalo vacío para no cambiarla">
+      <p class="profile-section">{{ 'profile.changePass' | t }}</p>
+      <label for="pf-pass">{{ 'profile.newPass' | t }}</label>
+      <input id="pf-pass" type="password" formControlName="password" autocomplete="new-password" [placeholder]="'profile.newPassPh' | t">
 
-      <label for="pf-pass2">Repite la contraseña</label>
+      <label for="pf-pass2">{{ 'profile.repeatPass' | t }}</label>
       <input id="pf-pass2" type="password" formControlName="password2" autocomplete="new-password">
 
       @if (profileError()) { <p class="login-error" role="alert">{{ profileError() }}</p> }
 
       <button class="primary-btn" type="submit" [disabled]="savingProfile()">
-        {{ savingProfile() ? 'Guardando…' : 'Guardar cambios' }}
+        {{ savingProfile() ? ('profile.saving' | t) : ('profile.save' | t) }}
       </button>
     </form>
   </div>
