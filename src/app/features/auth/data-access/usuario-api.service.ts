@@ -1,8 +1,8 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ApiEndpoints } from '../../../core/http/api.config';
-import { LoginRequestDto, UsuarioDto } from '../../../shared/models/usuario.model';
+import { AuthResponseDto, LoginRequestDto, UsuarioDto } from '../../../shared/models/usuario.model';
 
 /** Acceso al usuario-controller del backend. */
 @Injectable({ providedIn: 'root' })
@@ -34,8 +34,14 @@ export class UsuarioApiService {
     return this.http.delete(ApiEndpoints.usuario(email));
   }
 
-  /** POST /usuario/login (el backend responde 200 sin cuerpo). */
-  login(credenciales: LoginRequestDto): Observable<void> {
-    return this.http.post<void>(ApiEndpoints.login, credenciales);
+  /** POST /usuario/login (devuelve el token JWT y los datos del usuario). */
+  login(credenciales: LoginRequestDto): Observable<AuthResponseDto> {
+    return this.http.post<AuthResponseDto>(ApiEndpoints.login, credenciales);
+  }
+
+  /** POST /usuario/codigo?email=... (envía el código de verificación al correo). */
+  solicitarCodigo(email: string): Observable<void> {
+    const params = new HttpParams().set('email', email);
+    return this.http.post<void>(ApiEndpoints.codigoVerificacion, null, { params });
   }
 }

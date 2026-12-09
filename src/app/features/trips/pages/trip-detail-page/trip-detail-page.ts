@@ -20,10 +20,11 @@ import { Gasto } from '../../models/expense.model';
 import { Actividad } from '../../models/activity.model';
 import { Votacion } from '../../models/vote.model';
 import { Permiso, Rol } from '../../models/permission.model';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-trip-detail-page',
-  imports: [ReactiveFormsModule, DatePipe, DecimalPipe, UpperCasePipe],
+  imports: [ReactiveFormsModule, DatePipe, DecimalPipe, UpperCasePipe, TranslatePipe],
   templateUrl: './trip-detail-page.html',
   styleUrl: './trip-detail-page.scss',
 })

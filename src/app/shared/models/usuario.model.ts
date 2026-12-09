@@ -10,10 +10,20 @@ export interface UsuarioDto {
   avatar?: string;
   /** Fecha ISO 8601 (date-time). */
   fechaRegistro?: string;
+  /** Código de verificación de email (solo en el alta). */
+  codigo?: string;
 }
 
 /** LoginRequestDto del backend. */
 export interface LoginRequestDto {
   email: string;
   password: string;
+}
+
+/** Respuesta del login: token JWT + datos básicos del usuario. */
+export interface AuthResponseDto {
+  token: string;
+  email: string;
+  nombre?: string;
+  avatar?: string;
 }

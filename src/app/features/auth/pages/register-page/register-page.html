@@ -30,13 +30,13 @@
         <label for="name">{{ 'reg.name' | t }}</label>
         <input id="name" type="text" formControlName="name" [placeholder]="'reg.namePh' | t" autocomplete="name">
         @if (form.controls.name.touched && form.controls.name.invalid) {
-          <small class="field-error">El nombre es obligatorio.</small>
+          <small class="field-error">{{ 'reg.errName' | t }}</small>
         }
 
         <label for="email">{{ 'login.email' | t }}</label>
         <input id="email" type="email" formControlName="email" placeholder="tu@email.com" autocomplete="email">
         @if (form.controls.email.touched && form.controls.email.invalid) {
-          <small class="field-error">Introduce un correo electrónico válido.</small>
+          <small class="field-error">{{ 'reg.errEmail' | t }}</small>
         }
 
         <label for="password">{{ 'login.password' | t }}</label>
@@ -48,7 +48,7 @@
           </button>
         </div>
         @if (form.controls.password.touched && form.controls.password.invalid) {
-          <small class="field-error">La contraseña debe tener al menos 4 caracteres.</small>
+          <small class="field-error">{{ 'reg.errPass' | t }}</small>
         }
 
         <label for="passwordConfirm">{{ 'reg.repeat' | t }}</label>
@@ -60,7 +60,7 @@
           </button>
         </div>
         @if (form.controls.passwordConfirm.touched && form.errors?.['passwordsMismatch']) {
-          <small class="field-error">Las contraseñas no coinciden.</small>
+          <small class="field-error">{{ 'reg.errMismatch' | t }}</small>
         }
 
         <div class="login-options">
@@ -70,7 +70,7 @@
           </label>
         </div>
         @if (form.controls.terms.touched && form.controls.terms.invalid) {
-          <small class="field-error">Debes aceptar los términos y condiciones.</small>
+          <small class="field-error">{{ 'reg.errTerms' | t }}</small>
         }
 
         <button class="primary-btn login-submit register-submit" type="submit" [disabled]="loading()">

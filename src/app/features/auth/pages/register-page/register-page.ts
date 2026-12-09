@@ -46,6 +46,7 @@ export class RegisterPage implements OnDestroy {
     this.showPassword.update((visible) => !visible);
   }
 
+  /** Crea la cuenta y, si va bien, lleva al login para iniciar sesión. */
   protected submit(): void {
     this.error.set('');
 

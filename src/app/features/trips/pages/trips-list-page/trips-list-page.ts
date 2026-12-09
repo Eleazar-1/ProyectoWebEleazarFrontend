@@ -11,10 +11,11 @@ import { TripsApiService } from '../../data-access/trips-api.service';
 import { InvitacionesApiService } from '../../data-access/invitaciones-api.service';
 import { Viaje } from '../../models/trip.model';
 import { Invitacion } from '../../models/invitation.model';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-trips-list-page',
-  imports: [ReactiveFormsModule, DatePipe, RouterLink],
+  imports: [ReactiveFormsModule, DatePipe, RouterLink, TranslatePipe],
   templateUrl: './trips-list-page.html',
   styleUrl: './trips-list-page.scss',
 })

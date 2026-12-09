@@ -6,7 +6,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../auth/auth.service';
 import { TripNavService } from '../trip-nav/trip-nav.service';
 import { ThemeService } from '../theme/theme.service';
-import { I18nService, IDIOMAS } from '../i18n/i18n.service';
+import { I18nService, IDIOMAS, Idioma } from '../i18n/i18n.service';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { UsuarioApiService } from '../../features/auth/data-access/usuario-api.service';
 
@@ -27,6 +27,22 @@ export class AppShell implements OnDestroy {
   protected readonly i18n = inject(I18nService);
 
   protected readonly idiomas = IDIOMAS;
+
+  // Desplegable de idioma: botón con la bandera actual + lista plegable.
+  protected readonly langOpen = signal(false);
+  protected readonly idiomaActual = computed(
+    () => this.idiomas.find((l) => l.code === this.i18n.idioma()) ?? this.idiomas[0],
+  );
+  protected toggleLang(): void {
+    this.langOpen.update((abierto) => !abierto);
+  }
+  protected elegirIdioma(code: Idioma): void {
+    this.i18n.setIdioma(code);
+    this.langOpen.set(false);
+  }
+  protected cerrarLang(): void {
+    this.langOpen.set(false);
+  }
 
   protected readonly user = this.auth.user;
   protected readonly initials = computed(() =>
@@ -139,6 +155,8 @@ export class AppShell implements OnDestroy {
 
   protected logout(): void {
     this.auth.logout();
+    // Al cerrar sesión la app vuelve al castellano por defecto.
+    this.i18n.reset();
     this.router.navigateByUrl('/login');
   }
 }
