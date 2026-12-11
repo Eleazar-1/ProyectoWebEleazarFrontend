@@ -1,6 +1,6 @@
-# Triply — Demo de proyecto DAW
+# Triplan — Demo de proyecto DAW
 
-Triply es una aplicación web diseñada para facilitar la organización de viajes entre varias personas. La idea es reunir en un mismo lugar toda la información necesaria para preparar un viaje: itinerario, actividades, participantes, presupuesto, gastos y decisiones del grupo.
+Triplan es una aplicación web diseñada para facilitar la organización de viajes entre varias personas. La idea es reunir en un mismo lugar toda la información necesaria para preparar un viaje: itinerario, actividades, participantes, presupuesto, gastos y decisiones del grupo.
 
 Cada viaje tendrá su propio espacio compartido, donde los usuarios podrán añadir actividades, registrar gastos y votar entre diferentes opciones, como restaurantes, horarios o actividades.
 
