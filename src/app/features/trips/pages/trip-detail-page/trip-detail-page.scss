@@ -23,7 +23,7 @@
 .hero-date {
   display: block;
   color: #e4dfff;
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 4px;
   text-transform: capitalize;
 }
@@ -96,7 +96,7 @@
 }
 .panel-sub {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   margin: 4px 0 0;
 }
 .participant-row {
@@ -134,7 +134,7 @@
 }
 .participant-info strong {
   display: block;
-  font-size: 14px;
+  font-size: 15px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -142,7 +142,7 @@
 .participant-info small {
   display: block;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -185,16 +185,16 @@
 }
 .add-participant input {
   flex: 1;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px;
-  font: 13px "DM Sans", sans-serif;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 14px;
+  font: 15px "DM Sans", sans-serif;
   outline: none;
-  transition: 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 .add-participant input:focus {
   border-color: var(--purple);
-  box-shadow: 0 0 0 3px #eeeaff;
+  box-shadow: 0 0 0 4px #eeeaff;
 }
 .add-btn {
   width: auto;
@@ -241,12 +241,12 @@
 }
 .gasto-info strong {
   display: block;
-  font-size: 14px;
+  font-size: 15px;
 }
 .gasto-info small {
   display: block;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 .gasto-right {
   display: flex;
@@ -254,7 +254,7 @@
   gap: 14px;
 }
 .gasto-amount {
-  font: 700 15px Fredoka, sans-serif;
+  font: 700 17px Fredoka, sans-serif;
   color: var(--purple);
 }
 .gasto-ico-act {
@@ -272,7 +272,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text);
   cursor: pointer;
 }
@@ -393,17 +393,17 @@
 /* Select dentro del formulario modal */
 .trip-form select {
   width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 12px;
-  font: 14px "DM Sans", sans-serif;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 14px;
+  font: 15px "DM Sans", sans-serif;
   outline: none;
   background: #fff;
   cursor: pointer;
 }
 .trip-form select:focus {
   border-color: var(--purple);
-  box-shadow: 0 0 0 3px #eeeaff;
+  box-shadow: 0 0 0 4px #eeeaff;
 }
 
 /* ===== Itinerario ===== */
@@ -411,7 +411,7 @@
   margin-bottom: 22px;
 }
 .dia-titulo {
-  font: 600 15px Fredoka, sans-serif;
+  font: 600 16px Fredoka, sans-serif;
   color: var(--purple);
   margin: 0 0 10px 4px;
   text-transform: capitalize;
@@ -428,8 +428,8 @@
 }
 .actividad-hora {
   flex: none;
-  width: 52px;
-  font: 700 13px Fredoka, sans-serif;
+  width: 54px;
+  font: 700 14px Fredoka, sans-serif;
   color: var(--purple);
   padding-top: 2px;
 }
@@ -439,17 +439,17 @@
 }
 .actividad-body strong {
   display: block;
-  font-size: 14px;
+  font-size: 15px;
 }
 .actividad-ubic {
   display: block;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 2px;
 }
 .actividad-desc {
   color: #57566d;
-  font-size: 12px;
+  font-size: 13px;
   margin: 6px 0 4px;
 }
 .actividad-meta {
@@ -475,16 +475,16 @@
   background: #fff;
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
-  border-radius: 20px;
-  padding: 22px;
+  border-radius: 22px;
+  padding: 24px;
 }
 .votacion-card h3 {
-  font: 600 19px Fredoka, sans-serif;
+  font: 600 21px Fredoka, sans-serif;
   margin: 8px 0 6px;
 }
 .votacion-info {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   margin: 0 0 6px;
 }
 .votacion-coste {
@@ -495,7 +495,7 @@
 }
 .votacion-desc {
   color: #57566d;
-  font-size: 13px;
+  font-size: 13.5px;
   margin: 0 0 12px;
 }
 .votacion-tally {
@@ -531,10 +531,10 @@
   border: 1px solid #bfe9d7;
   background: #eafaf2;
   color: #2e9a70;
-  border-radius: 11px;
-  padding: 10px;
+  border-radius: 12px;
+  padding: 11px;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
   transition: 0.2s;
 }
